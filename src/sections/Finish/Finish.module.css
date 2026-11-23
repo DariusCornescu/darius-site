@@ -1,18 +1,19 @@
-.finish { position: relative; padding: 18vh var(--gutter) 90px; display: grid; gap: 28px; background: var(--paper); }
-.finish > .mono { color: var(--track); }
-.tape { position: absolute; top: 12vh; left: 0; right: 0; height: 6px; background: var(--track); }
+.finish { position: relative; padding: 18vh var(--gutter) 90px; display: grid; gap: 28px; background: var(--bg); overflow: clip; }
+.finish > :not(svg) { position: relative; }
+.finish > .mono { color: var(--signal); }
+.finish > .tape { position: absolute; top: 12vh; left: 0; right: 0; height: 6px; background: var(--signal); }
 .finish h2 { font-size: clamp(90px, 16vw, 260px); }
 .finishGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 24px; }
-.mail { font: 700 clamp(24px, 3vw, 44px)/1.1 var(--font-display), sans-serif; border-bottom: 2px solid var(--track); }
+.mail { font: 700 clamp(24px, 3vw, 44px)/1.1 var(--font-display), sans-serif; border-bottom: 2px solid var(--signal); }
 .mailActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.action { padding: 9px 12px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; transition: background calc(0.3s * var(--motion)) var(--ease), color calc(0.3s * var(--motion)) var(--ease); }
-.action:hover { background: var(--ink); color: var(--paper); }
+.action { padding: 9px 12px; border: 1px solid var(--fg); background: none; color: var(--fg); cursor: pointer; transition: background calc(0.3s * var(--motion)) var(--ease), color calc(0.3s * var(--motion)) var(--ease); }
+.action:hover { background: var(--fg); color: var(--bg); }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .now { margin-top: 36px; display: grid; gap: 8px; max-width: 460px; }
-.now h3 { font-family: var(--font-mono), monospace; font-weight: 400; line-height: 1.6; letter-spacing: 0.08em; color: var(--track); }
+.now h3 { font-family: var(--font-mono), monospace; font-weight: 400; line-height: 1.6; letter-spacing: 0.08em; color: var(--signal); }
 .now ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; margin: 28px 0 0; padding: 0; list-style: none; }
-.links a:hover { color: var(--track); }
+.links a:hover { color: var(--signal); }
 .skills { margin: 0; display: grid; gap: 18px; }
 .skills dt { color: var(--muted); }
 .skills dd { margin: 4px 0 0; font-size: 22px; }

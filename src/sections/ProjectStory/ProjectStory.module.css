@@ -1,4 +1,4 @@
-.page { background: var(--paper); }
+.page { background: var(--bg); }
 .page :global(.mono) { color: var(--muted); }
 
 .top { display: flex; justify-content: space-between; padding: 24px var(--gutter); }
@@ -23,7 +23,7 @@
 .panel {
   position: relative;
   height: min(70svh, 640px);
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -31,9 +31,9 @@
 .stripes {
   position: absolute;
   inset: -40% 0;
-  background: repeating-linear-gradient(-12deg, transparent 0 46px, rgb(255 255 255 / 0.12) 46px 48px);
+  background: repeating-linear-gradient(-12deg, transparent 0 46px, color-mix(in srgb, var(--accent) 28%, transparent) 46px 48px);
 }
-.panelNote { position: relative; color: rgb(255 255 255 / 0.85) !important; }
+.panelNote { position: relative; color: var(--muted) !important; }
 
 .copy { position: relative; display: grid; gap: 24px; }
 .number { font: 900 clamp(90px, 10vw, 170px)/0.8 var(--font-display), sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -48,8 +48,8 @@
   display: grid;
   gap: 10px;
   padding: 16vh var(--gutter) 120px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--surface);
+  color: var(--fg);
 }
 .next strong { font: 900 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; text-transform: uppercase; transition: color calc(0.4s * var(--motion)) var(--ease), transform calc(0.6s * var(--motion)) var(--ease); }
 .next:hover strong { color: var(--next); transform: translateX(16px); }

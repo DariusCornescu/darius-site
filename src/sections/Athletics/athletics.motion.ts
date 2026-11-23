@@ -34,7 +34,7 @@ export function athleticsMotion(root: HTMLElement) {
         v: target, duration: 0.5, ease: 'power3.out',
         onUpdate: () => { stat.textContent = counter.v.toFixed(decimals) },
       }, i)
-      tl.to(ticks[i], { color: 'var(--track)', duration: 0.1 }, i)
+      tl.to(ticks[i], { color: 'var(--signal)', duration: 0.1 }, i)
       if (i < slides.length - 1) {
         tl.to(slide, { autoAlpha: 0, yPercent: -12, duration: 0.4 }, i + 0.6)
           .to(slides[i + 1], { autoAlpha: 1, yPercent: 0, duration: 0.4 }, i + 0.6)

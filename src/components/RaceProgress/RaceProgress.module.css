@@ -9,7 +9,7 @@
   gap: 14px;
   pointer-events: none;
   mix-blend-mode: difference;
-  color: var(--paper);
+  color: var(--fg);
 }
 .lane { position: relative; flex: 1; height: 1px; background: currentColor; opacity: 0.9; }
 .lane i { position: absolute; top: -4px; width: 1px; height: 9px; background: currentColor; }

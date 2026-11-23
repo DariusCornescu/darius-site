@@ -6,5 +6,5 @@
   display: block;
   pointer-events: none;
   /* The lines are drawn in this colour. Override it from the parent. */
-  color: var(--ink);
+  color: var(--muted);
 }

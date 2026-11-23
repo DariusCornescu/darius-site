@@ -1,4 +1,4 @@
-/* The hero sits on track red: ink for text, paper for the second word. */
+/* The hero: moss ground, the lane field in muted lines, lichen for the second word. */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -6,15 +6,15 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: clip;
-  background: var(--hero-ground);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
 }
-/* The lane field behind the hero, drawn in ink. */
-.lanes { opacity: 0.5; }
+/* The lane field behind the hero. The doubled class beats the component's own colour. */
+.hero .lanes { color: var(--muted); opacity: 0.45; }
 .topbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
 .topbar nav { display: flex; gap: 22px; }
 .topbar nav a { position: relative; }
-.topbar nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform calc(0.4s * var(--motion)) var(--ease); }
+.topbar nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--signal); transform: scaleX(0); transform-origin: right; transition: transform calc(0.4s * var(--motion)) var(--ease); }
 .topbar nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .heroName {
@@ -26,15 +26,15 @@
   letter-spacing: 0;
 }
 .heroWord { display: block; overflow: clip; padding-bottom: 0.02em; }
-.heroWord:last-child { color: var(--paper); padding-left: 0.6em; }
+.heroWord:last-child { color: var(--signal); padding-left: 0.6em; }
 .char { display: inline-block; will-change: transform; }
 
 .heroFoot { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .heroWho { display: grid; gap: 14px; }
-.heroId { color: var(--ink); }
+.heroId { color: var(--signal); }
 .heroIntro { max-width: 440px; font-size: 24px; line-height: 1.25; }
-.heroAvailable { justify-self: start; padding: 6px 10px; border: 1px solid var(--ink); color: var(--ink); }
-.scrollCue { color: var(--ink); }
+.heroAvailable { justify-self: start; padding: 6px 10px; border: 1px solid var(--signal); color: var(--signal); }
+.scrollCue { color: var(--muted); }
 
 @media (max-width: 799px) {
   .heroFoot { grid-template-columns: 1fr; gap: 20px; }

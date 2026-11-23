@@ -1,19 +1,25 @@
 /* Design tokens: every colour, the page gutter and the motion settings.
    Components use these variables and never hardcode a colour. */
 
-/* Palette: warm paper, ink, and the red of a tartan track. */
+/* Palette: Moss Terminal. A forest at night read through a warm terminal:
+   moss ground, lichen signal, a little rust. Contrast on --bg: text 14.9:1,
+   muted 7.2:1, signal 10.2:1, rust 5.9:1. */
 :root {
-  --paper: #f2ede4;
-  --paper-2: #e8e1d5;
-  --ink: #121212;
-  --ink-2: #1c1b19;
-  --muted: #6d675d;
-  --track: #c8442b;
-  --track-soft: #e7a08f;
-  /* Track red, lifted slightly so ink text on it passes WCAG AA (4.6:1). */
-  --hero-ground: #d65532;
-  --line: rgb(18 18 18 / 0.14);
-  --line-light: rgb(242 237 228 / 0.16);
+  color-scheme: dark;
+
+  --bg: #0f140e;        /* page ground */
+  --surface: #172016;   /* alternate sections, cards on --bg */
+  --fg: #e4e8d6;        /* text */
+  --muted: #9aa58a;     /* secondary text, labels */
+  --line: #2b3627;      /* hairlines, lane lines */
+  --line-strong: #3d4c37;
+  --signal: #b5c96a;    /* lichen: the one accent, links, highlights */
+  --on-signal: #0f140e; /* text placed on --signal */
+  --rust: #d9773f;      /* second accent, used sparingly */
+
+  /* Each project sets its own --accent in its content file; this is the
+     fallback for anything that reads --accent outside a project. */
+  --accent: var(--signal);
 
   --gutter: clamp(16px, 4.5vw, 64px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

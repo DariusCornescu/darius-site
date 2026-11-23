@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { person, projects } from '@/content'
+import { withMediaStatus } from '@/content/projects/media'
 import ProjectStory from '@/sections/ProjectStory/ProjectStory'
 
 export function generateStaticParams() {
@@ -18,8 +19,8 @@ async function Story({ params }: { params: PageProps<'/projects/[slug]'>['params
   const { slug } = await params
   const index = projects.findIndex(p => p.slug === slug)
   if (index === -1) notFound()
-  const next = projects[(index + 1) % projects.length]
-  return <ProjectStory project={projects[index]} index={index} next={next} />
+  const { slug: nextSlug, name, accent } = projects[(index + 1) % projects.length]
+  return <ProjectStory project={withMediaStatus(projects[index])} index={index} next={{ slug: nextSlug, name, accent }} />
 }
 
 export default function ProjectPage({ params }: PageProps<'/projects/[slug]'>) {

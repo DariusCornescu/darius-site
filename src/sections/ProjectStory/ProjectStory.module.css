@@ -1,52 +1,47 @@
 .page { background: var(--bg); }
-.page :global(.mono) { color: var(--muted); }
+/* Labels are muted by default; :where keeps this weaker than any component's own rule. */
+.page :where(:global(.mono)) { color: var(--muted); }
 
 .top { display: flex; justify-content: space-between; padding: 24px var(--gutter); }
 .top a:hover { color: var(--accent); }
 
-.intro { padding: 10vh var(--gutter) 14vh; display: grid; gap: 26px; }
+.intro { padding: 10vh var(--gutter) 6vh; display: grid; gap: 26px; }
 .intro > :global(.mono) { color: var(--accent); }
 .intro h1 { font-size: clamp(72px, 13vw, 220px); line-height: 0.84; }
 .line { display: inline-block; overflow: clip; margin-right: 0.2em; }
 .line span { display: inline-block; }
 .intro > p { max-width: 640px; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
 
-.stage {
-  height: 100svh;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 56px;
-  align-items: center;
-  padding: 72px var(--gutter);
-  overflow: clip;
-}
-.panel {
-  position: relative;
-  height: min(70svh, 640px);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.stripes {
-  position: absolute;
-  inset: -40% 0;
-  background: repeating-linear-gradient(-12deg, transparent 0 46px, color-mix(in srgb, var(--accent) 28%, transparent) 46px 48px);
-}
-.panelNote { position: relative; color: var(--muted) !important; }
+/* The cover runs wide; a phone cover stays phone-sized and centred. */
+.cover { width: min(100% - 2 * var(--gutter), 1080px); margin: 0 auto; }
 
-.copy { position: relative; display: grid; gap: 24px; }
-.number { font: 900 clamp(90px, 10vw, 170px)/0.8 var(--font-display), sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; }
-.chapters { position: relative; min-height: 440px; }
-.chapter { position: absolute; inset: 0; display: grid; align-content: start; gap: 16px; }
+.sheet { padding: clamp(48px, 8vh, 96px) var(--gutter) 0; }
+
+/* The story: chapter text, then its screenshot. Text and image share a row on
+   wide screens; wide images and phones break out below the text. */
+.story { padding: clamp(64px, 12vh, 140px) var(--gutter) 0; display: grid; gap: clamp(72px, 14vh, 160px); }
+.step { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.step:nth-child(even) .chapter { order: 2; }
+.step:has(.wide) { grid-template-columns: minmax(0, 1fr); }
+.step:has(.wide) .chapter { order: 0; max-width: 640px; }
+
+.chapter { display: grid; gap: 14px; align-content: start; }
+.number { font-size: 26px; color: var(--accent); }
 .chapter h2 { font-size: clamp(36px, 3.8vw, 60px); }
-.chapter p { max-width: 480px; font-size: 22px; }
-.dots { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.dots li { width: 26px; height: 4px; border: 1px solid var(--accent); }
+.chapter p { max-width: 42ch; font-size: 22px; }
+
+.shot { min-width: 0; }
+/* Phone screenshots are narrow: centre them in their cell. */
+.narrow { justify-self: center; width: 100%; }
+
+.gallery { padding: clamp(80px, 14vh, 160px) var(--gutter) 0; display: grid; gap: 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.grid > .wide { grid-column: 1 / -1; }
 
 .next {
   display: grid;
   gap: 10px;
+  margin-top: clamp(96px, 16vh, 180px);
   padding: 16vh var(--gutter) 120px;
   background: var(--surface);
   color: var(--fg);
@@ -54,20 +49,9 @@
 .next strong { font: 900 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; text-transform: uppercase; transition: color calc(0.4s * var(--motion)) var(--ease), transform calc(0.6s * var(--motion)) var(--ease); }
 .next:hover strong { color: var(--next); transform: translateX(16px); }
 
-/* Small screens: no pinning. The chapters are a normal reading flow. */
-@media (max-width: 799px) {
-  .stage { height: auto; grid-template-columns: 1fr; gap: 32px; padding: 56px var(--gutter) 64px; }
-  .panel { height: 38svh; }
-  .chapters { min-height: 0; }
-  .chapter { position: relative; inset: auto; margin-bottom: 40px; }
-  .number { font-size: 72px; }
+@media (max-width: 900px) {
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .step:nth-child(even) .chapter { order: 0; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
   .chapter p { font-size: 20px; }
-  .dots { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage { height: auto; grid-template-columns: 1fr; }
-  .chapters { min-height: 0; }
-  .chapter { position: relative; inset: auto; margin-bottom: 36px; }
-  .number { display: none; }
 }

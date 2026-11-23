@@ -15,7 +15,7 @@
   color: var(--muted);
   pointer-events: none;
 }
-.mode {
+.bar .mode {
   align-self: stretch;
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
   color: var(--on-signal);
   font-weight: 500;
 }
-.path { color: var(--fg); white-space: nowrap; }
+.bar .path { color: var(--fg); white-space: nowrap; }
 
 /* The page as a 100 m lane with a runner at the scroll position. */
 .lane { position: relative; flex: 1; height: 1px; background: var(--line-strong); container-type: inline-size; }
@@ -40,9 +40,9 @@
   transform: translateX(calc(var(--p, 0) * (100cqw - 9px)));
 }
 .readout { min-width: 15ch; text-align: right; font-size: 14px; color: var(--fg); white-space: nowrap; }
-.clock { min-width: 5ch; text-align: right; }
+.bar .clock { min-width: 5ch; text-align: right; color: var(--muted); }
 
 @media (max-width: 799px) {
-  .path, .clock { display: none; }
+  .bar .path, .bar .clock { display: none; }
   .bar { gap: 10px; }
 }

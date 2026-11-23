@@ -27,6 +27,23 @@ export const now = [
   'Building clinic software at KlusAI.', // TODO confirm what you want to say publicly
 ]
 
-// The line between the athletics half and the software half of the homepage.
+// The line between sprinting and software. Opens the About page.
 export const bridge =
   'Sprinting taught me that speed is built from details nobody sees: the start, the drive, the last ten metres. I build software the same way. Small, measured, repeated until it is fast.'
+
+// Where I am heading. Shown on the homepage after the projects.
+// TODO rewrite in your own words: this is a draft built from the projects on the site.
+export const direction = {
+  headline: 'Where I’m heading',
+  body: [
+    'I want to build AI products that people can trust with decisions that matter: in clinics, in operations, anywhere a wrong answer has a cost.',
+    'That means the unglamorous parts done properly: clean data, honest evaluation, interfaces that explain themselves, and every detail checked twice.',
+  ],
+  focus: ['Applied ML in health', 'Evaluation you can audit', 'Products with craft'],
+}
+
+// The About page, before the athletics profile. TODO write this in your own words.
+export const about = [
+  'I grew up on the track. For years my days were measured in hundredths of a second, and the work that mattered was the work nobody saw.',
+  'Now I am a master’s student in AI in Cluj-Napoca and a software engineer. The track is behind me, the habits are not.',
+]

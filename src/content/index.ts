@@ -1,6 +1,8 @@
 // All the site's words and facts live in this folder. Change them here, not in the components.
 export { site } from './site'
-export { person, now, bridge, direction, about } from './person'
+export { person, now, bridge, direction, about, vision } from './person'
+export { education } from './education'
+export type { Degree } from './education'
 export { athletics } from './athletics'
 export type { PersonalBest, Honour } from './athletics'
 export { skills } from './skills'

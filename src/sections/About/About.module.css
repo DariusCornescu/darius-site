@@ -4,15 +4,52 @@
 
 /* The personal note. */
 .note { padding: clamp(48px, 10vh, 120px) var(--gutter) clamp(64px, 12vh, 140px); display: grid; gap: 28px; }
-.note > .mono { color: var(--signal); }
+.note > :global(.mono) { color: var(--signal); }
 .note h1 { font-size: clamp(64px, 10vw, 170px); line-height: 0.86; }
 .noteBody { display: grid; gap: 16px; max-width: 44ch; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
 .quote { margin: 12px 0 0; padding-left: 20px; border-left: 3px solid var(--signal); max-width: 52ch; color: var(--muted); }
 
+/* Shared by education, now and vision: a label, a heading, then content. */
+.education, .now, .vision { padding: clamp(56px, 10vh, 110px) var(--gutter); display: grid; gap: 22px; }
+.education > :global(.mono), .now > :global(.mono), .vision > :global(.mono) { color: var(--signal); }
+.education h2, .now h2, .vision h2 { font-size: clamp(48px, 6.5vw, 108px); }
+
+/* Education: one row per degree, years on the left like a split time. */
+.education { background: var(--surface); }
+.degrees { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--fg); }
+.degree { display: grid; grid-template-columns: minmax(160px, 0.4fr) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-bottom: 1px solid var(--line-strong); }
+.when { display: grid; align-content: start; gap: 10px; }
+.when :global(.timing) { font-size: clamp(18px, 1.8vw, 24px); color: var(--signal); }
+.current { justify-self: start; padding: 3px 8px; background: var(--signal); color: var(--on-signal); }
+.what { display: grid; gap: 6px; min-width: 0; }
+.what h3 { font-size: clamp(30px, 3.2vw, 52px); }
+.what > p { font-size: clamp(20px, 1.8vw, 24px); }
+.what > p:global(.mono) { font-size: 12px; color: var(--muted); }
+.thesis { display: grid; gap: 6px; margin-top: 14px; padding: 16px 18px; border-left: 3px solid var(--signal); background: var(--bg); max-width: 62ch; }
+.thesis > :global(.mono) { color: var(--muted); }
+.thesis strong { font: 900 clamp(22px, 2vw, 30px)/1 var(--font-display), sans-serif; text-transform: uppercase; }
+.thesis a { color: var(--signal); margin-top: 4px; }
+
+/* Now: a short list. */
+.now ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 52ch; font-size: clamp(20px, 1.9vw, 26px); }
+.now li { display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+.now li::before { content: '›'; color: var(--signal); font-family: var(--font-mono), monospace; }
+
+/* Vision and goal. */
+.vision { background: var(--surface); }
+.visionBody { display: grid; gap: 16px; max-width: 46ch; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
+.goal { display: grid; gap: 10px; margin-top: 12px; padding-top: 22px; border-top: 3px solid var(--signal); max-width: 52ch; }
+.goal > :global(.mono) { color: var(--signal); }
+.goal p { font: 900 clamp(28px, 3.2vw, 52px)/1.02 var(--font-display), sans-serif; text-transform: uppercase; }
+
+@media (max-width: 700px) {
+  .degree { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* The athlete profile: an official results page, set in the site's palette. */
-.profile { padding: clamp(56px, 10vh, 110px) var(--gutter) clamp(72px, 12vh, 120px); background: var(--surface); display: grid; gap: clamp(40px, 7vh, 72px); }
+.profile { padding: clamp(56px, 10vh, 110px) var(--gutter) clamp(72px, 12vh, 120px); background: var(--bg); display: grid; gap: clamp(40px, 7vh, 72px); }
 .athlete { display: grid; gap: 22px; padding-bottom: 28px; border-bottom: 3px solid var(--fg); }
-.athlete > .mono { color: var(--signal); }
+.athlete > :global(.mono) { color: var(--signal); }
 .athlete h2 { display: grid; font-size: clamp(48px, 7.5vw, 124px); line-height: 0.86; }
 .athlete h2 span:first-child { font-size: 0.5em; color: var(--muted); }
 .last { color: var(--fg); }
@@ -27,7 +64,7 @@
 .table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
 .table th, .table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line-strong); vertical-align: baseline; }
 .table thead th { padding-block: 8px; border-bottom: 1px solid var(--fg); color: var(--muted); font-weight: 400; }
-.table td.mono { color: var(--muted); }
+.table td:global(.mono) { color: var(--muted); }
 .event { font: 900 clamp(20px, 2vw, 28px)/1 var(--font-display), sans-serif; text-transform: uppercase; white-space: nowrap; }
 .mark { font: 900 clamp(28px, 3vw, 44px)/1 var(--font-display), sans-serif; color: var(--signal); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .place, .gold { display: inline-grid; place-items: center; min-width: 34px; height: 28px; padding: 0 6px; border: 1px solid var(--line-strong); font: 500 14px var(--font-mono), monospace; }

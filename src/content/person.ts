@@ -23,7 +23,8 @@ export const person = {
 
 // What I'm doing right now. Shown next to the contact details.
 export const now = [
-  'Researching skin-lesion segmentation and classification for DermaLens 2.0.', // TODO confirm
+  'First year of the MSc in Artificial Intelligence at the University of Bucharest.',
+  'Researching skin-lesion segmentation and classification for DermaLens 2.0, my master’s thesis.',
   'Building clinic software at KlusAI.', // TODO confirm what you want to say publicly
 ]
 
@@ -45,5 +46,15 @@ export const direction = {
 // The About page, before the athletics profile. TODO write this in your own words.
 export const about = [
   'I grew up on the track. For years my days were measured in hundredths of a second, and the work that mattered was the work nobody saw.',
-  'Now I am a master’s student in AI in Cluj-Napoca and a software engineer. The track is behind me, the habits are not.',
+  'Now I am a master’s student in Artificial Intelligence at the University of Bucharest and a software engineer. The track is behind me, the habits are not.',
 ]
+
+// Vision and goal, on the About page after education.
+// TODO draft written from the projects on the site: rewrite it in your own words.
+export const vision = {
+  vision: [
+    'I believe AI earns its place when people can check it. A model that helps a doctor decide who to see first has to show what it saw, say how sure it is, and stay right when the data changes.',
+    'Sport taught me that results come from many small things done properly. I want to build AI the same way: careful data, honest evaluation, and interfaces people understand without a manual.',
+  ],
+  goal: 'To build AI systems for health care that clinicians trust and use every day, starting with decision support for skin-cancer triage.',
+}

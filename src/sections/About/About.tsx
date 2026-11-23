@@ -1,12 +1,13 @@
 import Link from 'next/link'
-import { about, athletics, bridge, person } from '@/content'
+import { about, athletics, bridge, education, now, person, vision } from '@/content'
 import styles from './About.module.css'
 
 const born = new Date(person.born).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
 
-// The About page: a short personal note, then the athletics career laid out
-// like an official athlete profile: identity header, personal bests,
-// national honours and sources. Dense and exact, no animation.
+// The About page: a short personal note, education, what I'm doing now,
+// vision and goal, then the athletics career laid out like an official
+// athlete profile: identity header, personal bests, national honours and
+// sources. Dense and exact, no animation.
 export default function About() {
   const [first, ...rest] = person.fullName.toUpperCase().split(' ')
   const last = rest.pop()
@@ -25,6 +26,54 @@ export default function About() {
           {about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <blockquote className={styles.quote}>{bridge}</blockquote>
+      </section>
+
+      <section className={styles.education} aria-labelledby="education-title">
+        <span className="mono">Education</span>
+        <h2 id="education-title">Studies</h2>
+        <ol className={styles.degrees}>
+          {education.map(d => (
+            <li key={d.degree + d.institution} className={styles.degree}>
+              <div className={styles.when}>
+                <span className="timing">{d.years}</span>
+                {d.current && <span className={`mono ${styles.current}`}>Now</span>}
+              </div>
+              <div className={styles.what}>
+                <h3>{d.degree} · {d.field}</h3>
+                <p>{d.institution}</p>
+                <p className="mono">{d.faculty} · {d.city}</p>
+                {d.thesis && (
+                  <div className={styles.thesis}>
+                    <span className="mono">Thesis</span>
+                    <strong>{d.thesis.title}</strong>
+                    <p>{d.thesis.summary}</p>
+                    {d.thesis.project && <Link href={`/projects/${d.thesis.project}`} className="mono">Read the project →</Link>}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.now} aria-labelledby="now-title">
+        <span className="mono">Now</span>
+        <h2 id="now-title">What I’m on</h2>
+        <ul>
+          {now.map(item => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section className={styles.vision} aria-labelledby="vision-title">
+        <span className="mono">Vision</span>
+        <h2 id="vision-title">What I believe</h2>
+        <div className={styles.visionBody}>
+          {vision.vision.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        <div className={styles.goal}>
+          <span className="mono">The goal</span>
+          <p>{vision.goal}</p>
+        </div>
       </section>
 
       <section className={styles.profile} aria-labelledby="profile-title">

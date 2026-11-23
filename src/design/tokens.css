@@ -10,6 +10,8 @@
   --muted: #6d675d;
   --track: #c8442b;
   --track-soft: #e7a08f;
+  /* Track red, lifted slightly so ink text on it passes WCAG AA (4.6:1). */
+  --hero-ground: #d65532;
   --line: rgb(18 18 18 / 0.14);
   --line-light: rgb(242 237 228 / 0.16);
 

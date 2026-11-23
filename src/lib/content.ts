@@ -15,7 +15,6 @@ export const person = {
     'I spent years learning to be fast for 60 metres. Now I build products: medical platforms, AI pipelines and event systems. Same habits, different track.',
   location: 'Cluj-Napoca, Romania', // TODO confirm
   nationality: 'ROU',
-  honour: 'Romanian U20 indoor champion, 60 m',
   availability: '', // TODO e.g. 'Available for freelance work from Q1 2027'. Hidden while empty.
   cv: '', // TODO path to the CV, e.g. '/darius-cornescu-cv.pdf' (file goes in public/). Hidden while empty.
   email: 'hello@example.com', // TODO real contact address

@@ -7,24 +7,8 @@
   grid-template-rows: auto 1fr auto;
   overflow: clip;
 }
-.lanes {
-  position: absolute;
-  inset: 18% 0 14%;
-  display: grid;
-  grid-template-rows: repeat(8, 1fr);
-  transform-origin: center;
-  pointer-events: none;
-}
-.lanes span { position: relative; border-top: 1px solid var(--line); }
-.lanes span:last-child { border-bottom: 1px solid var(--line); }
-.lanes em {
-  position: absolute;
-  top: 6px;
-  right: var(--gutter);
-  font: 500 11px/1 var(--font-mono), monospace;
-  font-style: normal;
-  color: var(--muted);
-}
+/* The lane field behind the hero. Kept faint so the text on top stays readable. */
+.lanes { opacity: 0.32; }
 .topbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
 .topbar nav { display: flex; gap: 22px; }
 .topbar nav a { position: relative; }
@@ -44,16 +28,11 @@
 .heroWord:last-child { color: var(--track); padding-left: 0.6em; }
 .char { display: inline-block; will-change: transform; }
 
-.heroFoot { position: relative; z-index: 2; display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 32px; align-items: end; }
+.heroFoot { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .heroWho { display: grid; gap: 14px; }
-.heroId { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); }
-.heroId span:first-child { color: var(--track); }
+.heroId { color: var(--track); }
 .heroIntro { max-width: 440px; font-size: 18px; }
 .heroAvailable { justify-self: start; padding: 6px 10px; border: 1px solid var(--track); color: var(--track); }
-.heroStat { display: grid; gap: 4px; justify-self: center; }
-.heroStat strong { font: 800 clamp(48px, 6vw, 88px)/0.9 var(--font-display), sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; }
-.heroStat .mono:last-child { color: var(--muted); text-wrap: balance; }
-.heroStat:hover .mono:last-child { color: var(--track); }
 .scrollCue { color: var(--muted); }
 
 /* ---------- Athletics: 30 m ---------- */
@@ -187,7 +166,6 @@
 /* ---------- Small screens ---------- */
 @media (max-width: 799px) {
   .heroFoot { grid-template-columns: 1fr; gap: 20px; }
-  .heroStat { justify-self: start; }
   .heroWord:last-child { padding-left: 0.25em; }
   .topbar nav { gap: 14px; }
 

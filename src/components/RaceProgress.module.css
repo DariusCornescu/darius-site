@@ -1,0 +1,27 @@
+.race {
+  position: fixed;
+  z-index: 50;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #f2ede4;
+}
+.lane { position: relative; flex: 1; height: 1px; background: currentColor; opacity: 0.9; }
+.lane i { position: absolute; top: -4px; width: 1px; height: 9px; background: currentColor; }
+.runner {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(calc(var(--p, 0) * (100cqw - 9px)));
+}
+.lane { container-type: inline-size; }
+.readout { min-width: 52px; text-align: right; }

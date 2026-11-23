@@ -1,0 +1,63 @@
+/* Palette: warm paper, ink, and the red of a tartan track. */
+:root {
+  --paper: #f2ede4;
+  --paper-2: #e8e1d5;
+  --ink: #121212;
+  --ink-2: #1c1b19;
+  --muted: #6d675d;
+  --track: #c8442b;
+  --track-soft: #e7a08f;
+  --line: rgb(18 18 18 / 0.14);
+  --line-light: rgb(242 237 228 / 0.16);
+
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+::selection { background: var(--track); color: var(--paper); }
+
+:focus-visible { outline: 2px solid var(--track); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -23,6 +23,7 @@ export const settings = {
 type Point = { x: number; y: number; wx: number; wy: number; cx: number; cy: number; vx: number; vy: number }
 
 // 2D Perlin noise with a fixed seed, so the field looks the same on every load.
+// Also used by ContourField to draw its contour lines.
 const perm = new Uint8Array(512)
 {
   const p = Uint8Array.from({ length: 256 }, (_, i) => i)
@@ -36,7 +37,7 @@ const perm = new Uint8Array(512)
 }
 const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
 const grad = (hash: number, x: number, y: number) => (hash & 1 ? -x : x) + (hash & 2 ? -y : y)
-function noise(x: number, y: number) {
+export function noise(x: number, y: number) {
   const X = Math.floor(x) & 255
   const Y = Math.floor(y) & 255
   x -= Math.floor(x)

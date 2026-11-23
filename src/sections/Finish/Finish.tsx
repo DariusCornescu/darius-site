@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import ContourField from '@/components/ContourField/ContourField'
 import { athletics, now, person, skills } from '@/content'
 import { useMotion } from '@/motion/useMotion'
 import { finishMotion } from './finish.motion'
@@ -27,6 +28,7 @@ export default function Finish() {
 
   return (
     <section ref={root} id="finish" className={styles.finish} aria-labelledby="finish-title">
+      <ContourField seed={7.4} peaks={[{ x: 0.9, y: 0.75, size: 1.3 }]} rings={14} />
       <span className={styles.tape} data-tape aria-hidden="true" />
       <span className="mono">100 m · Finish</span>
       <h2 id="finish-title" data-finish>Let’s<br />talk</h2>

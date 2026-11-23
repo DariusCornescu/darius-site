@@ -22,6 +22,18 @@ export default function StatusBar({ path }: { path?: string }) {
   const [clock, setClock] = useState('')
 
   useEffect(() => {
+    // The current section is the one under the middle of the screen. Reading it
+    // from the page's layout on each scroll stays right while a section is pinned.
+    const sections = path ? [] : Array.from(document.querySelectorAll<HTMLElement>('[data-status]'))
+    const findSection = () => {
+      const middle = window.innerHeight / 2
+      const here = sections.find(el => {
+        const box = el.getBoundingClientRect()
+        return box.top <= middle && box.bottom >= middle
+      })
+      if (here?.dataset.status) setSection(here.dataset.status)
+    }
+
     const progress = ScrollTrigger.create({
       start: 0,
       end: 'max',
@@ -30,16 +42,10 @@ export default function StatusBar({ path }: { path?: string }) {
         const metres = String(Math.round(self.progress * 100)).padStart(3, '0')
         const seconds = (self.progress * finishTime).toFixed(2).padStart(5, '0')
         if (readout.current) readout.current.textContent = `${metres} m · ${seconds} s`
+        findSection()
       },
     })
-
-    const sections = path ? [] : Array.from(document.querySelectorAll<HTMLElement>('[data-status]'))
-    const watchers = sections.map(el => ScrollTrigger.create({
-      trigger: el,
-      start: 'top 55%',
-      end: 'bottom 55%',
-      onToggle: self => { if (self.isActive) setSection(el.dataset.status ?? '') },
-    }))
+    findSection()
 
     const tick = () => setClock(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))
     tick()
@@ -47,7 +53,6 @@ export default function StatusBar({ path }: { path?: string }) {
 
     return () => {
       progress.kill()
-      watchers.forEach(w => w.kill())
       window.clearInterval(timer)
     }
   }, [path])

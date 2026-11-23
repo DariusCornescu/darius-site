@@ -17,6 +17,7 @@ The rule that keeps it easy to change: **every kind of change has one place.**
 | change how a section looks              | that section's `*.module.css`                               |
 | change how a section animates           | that section's `*.motion.ts`                                |
 | tune the lane field in the hero         | `settings` in `src/components/LaneField/field.ts`           |
+| move or reshape the contour maps        | the `ContourField` props in Bridge and Finish               |
 
 ## Layout
 
@@ -43,10 +44,15 @@ src/
 `@/content`. Lines marked `TODO` need a fact only he can give. Optional fields (`availability`,
 `cv`, a project's `metrics`) hide their UI while empty.
 
-**Design tokens.** Components use `var(--paper)`, `var(--ink)`, `var(--track)` and the other
-variables in `tokens.css`; they do not hardcode colours. Two exceptions, both commented where
-they occur: each project carries its own `accent` in its content file, and
-`app/opengraph-image.tsx` repeats three colours because it renders outside the page.
+**Design tokens.** The palette is Moss Terminal, a dark theme. Tokens are named by role, not by
+colour: `--bg`, `--surface`, `--fg`, `--muted`, `--line`, `--line-strong`, `--signal` (the
+lichen accent), `--on-signal` and `--rust`. Components use these and never hardcode colours.
+Two exceptions, both commented where they occur: each project carries its own `accent` in its
+content file (set as `--accent` on its card and page; keep it at 4.5:1 or more against `--bg`),
+and `app/opengraph-image.tsx` repeats the colours because it renders outside the page.
+
+**Textures.** `ContourField` draws a still topographic map behind a section from a seed; the
+grain over the whole page is `body::after` in `globals.css`.
 
 **Fonts.** Four roles, four variables: `--font-display` (headlines), `--font-body` (reading
 text), `--font-mono` (the `.mono` label class) and `--font-timing` (the `.timing` class, for

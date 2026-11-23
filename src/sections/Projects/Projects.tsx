@@ -12,7 +12,7 @@ export default function Projects() {
   const root = useMotion<HTMLElement>(projectsMotion)
 
   return (
-    <section ref={root} id="projects" className={styles.projects} aria-labelledby="projects-title">
+    <section ref={root} id="projects" className={styles.projects} aria-labelledby="projects-title" data-status="work">
       <div className={styles.rail} data-rail>
         <div className={styles.projectsIntro}>
           <span className="mono">60 m · Top speed</span>

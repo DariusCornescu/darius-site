@@ -5,7 +5,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; }
+html { padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -19,6 +20,8 @@ body {
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  /* Room for the fixed status bar, so it never covers the end of the page. */
+  padding-bottom: calc(var(--status-height) + env(safe-area-inset-bottom, 0px));
 }
 
 h1, h2, h3 {

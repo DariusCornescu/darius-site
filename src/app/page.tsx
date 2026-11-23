@@ -1,4 +1,4 @@
-import RaceProgress from '@/components/RaceProgress/RaceProgress'
+import StatusBar from '@/components/StatusBar/StatusBar'
 import Athletics from '@/sections/Athletics/Athletics'
 import Bridge from '@/sections/Bridge/Bridge'
 import Finish from '@/sections/Finish/Finish'
@@ -15,7 +15,7 @@ export default function Home() {
       <Bridge />
       <Projects />
       <Finish />
-      <RaceProgress />
+      <StatusBar />
     </main>
   )
 }

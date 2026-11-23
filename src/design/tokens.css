@@ -22,6 +22,7 @@
   --accent: var(--signal);
 
   --gutter: clamp(16px, 4.5vw, 64px);
+  --status-height: 34px; /* the fixed status bar at the bottom */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Motion is opt-in: transition durations are multiplied by this, and it
      only becomes 1 when the visitor has not asked for reduced motion. */

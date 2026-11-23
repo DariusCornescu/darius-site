@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import RaceProgress from '@/components/RaceProgress/RaceProgress'
 import ResultsSheet from '@/components/ResultsSheet/ResultsSheet'
+import StatusBar from '@/components/StatusBar/StatusBar'
 import type { Project } from '@/content'
 import { useMotion } from '@/motion/useMotion'
 import { projectStoryMotion } from './projectStory.motion'
@@ -52,7 +52,7 @@ export default function ProjectStory({ project, index, next }: { project: Projec
         <span className="mono">Next project</span>
         <strong>{next.name} →</strong>
       </Link>
-      <RaceProgress />
+      <StatusBar path={`work/${project.slug}`} />
     </div>
   )
 }

@@ -12,7 +12,7 @@ export default function Athletics() {
   const { moments } = athletics
 
   return (
-    <section ref={root} id="track" className={styles.athletics} aria-labelledby="track-title">
+    <section ref={root} id="track" className={styles.athletics} aria-labelledby="track-title" data-status="track">
       <div className={styles.athStage} data-stage>
         <div className={styles.athHead}>
           <span className="mono">30 m · Drive phase</span>

@@ -4,7 +4,7 @@
   min-height: 100svh;
   padding: 24px var(--gutter) 64px;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
@@ -16,6 +16,16 @@
 .topbar nav a { position: relative; }
 .topbar nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--signal); transform: scaleX(0); transform-origin: right; transition: transform calc(0.4s * var(--motion)) var(--ease); }
 .topbar nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* The prompt the name answers. The cursor only blinks when motion is allowed. */
+.prompt { position: relative; z-index: 2; margin-top: clamp(32px, 8vh, 96px); color: var(--muted); font-size: clamp(12px, 1.2vw, 15px); text-transform: none; letter-spacing: 0.02em; }
+.prompt span:first-child { color: var(--signal); }
+.prompt em { font-style: normal; color: var(--fg); }
+.cursor { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 4px; vertical-align: -0.2em; background: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+}
+@keyframes blink { 50% { opacity: 0; } }
 
 .heroName {
   position: relative;

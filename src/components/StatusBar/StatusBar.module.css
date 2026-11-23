@@ -1,0 +1,48 @@
+/* Fixed to the bottom edge; body leaves room for it (see globals.css). */
+.bar {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--status-height) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px) 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg);
+  border-top: 1px solid var(--line-strong);
+  color: var(--muted);
+  pointer-events: none;
+}
+.mode {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 var(--gutter);
+  background: var(--signal);
+  color: var(--on-signal);
+  font-weight: 500;
+}
+.path { color: var(--fg); white-space: nowrap; }
+
+/* The page as a 100 m lane with a runner at the scroll position. */
+.lane { position: relative; flex: 1; height: 1px; background: var(--line-strong); container-type: inline-size; }
+.lane i { position: absolute; top: -3px; width: 1px; height: 7px; background: var(--line-strong); }
+.runner {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  transform: translateX(calc(var(--p, 0) * (100cqw - 9px)));
+}
+.readout { min-width: 15ch; text-align: right; font-size: 14px; color: var(--fg); white-space: nowrap; }
+.clock { min-width: 5ch; text-align: right; }
+
+@media (max-width: 799px) {
+  .path, .clock { display: none; }
+  .bar { gap: 10px; }
+}

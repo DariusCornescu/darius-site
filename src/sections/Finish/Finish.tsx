@@ -27,7 +27,7 @@ export default function Finish() {
   }
 
   return (
-    <section ref={root} id="finish" className={styles.finish} aria-labelledby="finish-title">
+    <section ref={root} id="finish" className={styles.finish} aria-labelledby="finish-title" data-status="contact">
       <ContourField seed={7.4} peaks={[{ x: 0.9, y: 0.75, size: 1.3 }]} rings={14} />
       <span className={styles.tape} data-tape aria-hidden="true" />
       <span className="mono">100 m · Finish</span>

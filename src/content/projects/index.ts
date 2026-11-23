@@ -8,6 +8,7 @@ import { dermalens } from './dermalens'
 import { studioFactory } from './studio-factory'
 import type { Project } from './types'
 
-export type { Project, ProjectChapter, ProjectMetric } from './types'
+export type { Project, ProjectChapter, ProjectMetric, Media, PlacedMedia, ProjectWithMedia, Frame, Medium } from './types'
 
 export const projects: Project[] = [asmmMimesiss, medos, intentQualification, listmanager, dermalens, studioFactory]
+export { frameFor } from './frame'

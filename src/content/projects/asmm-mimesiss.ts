@@ -10,6 +10,15 @@ export const asmmMimesiss: Project = {
   role: 'Full-stack developer & designer', // TODO confirm role
   stack: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB', 'Clerk', 'Stripe', 'Three.js', 'Vercel'],
   accent: '#7fa2ff',
+  medium: 'web',
+  cover: { src: '/projects/asmm-mimesiss/cover.png', alt: 'MIMESISS congress homepage, first screen' },
+  gallery: [
+    { src: '/projects/asmm-mimesiss/registration.png', alt: 'Workshop registration: choosing workshops within seat limits', caption: 'Registration checks seat limits and time windows before payment.', wide: true },
+    { src: '/projects/asmm-mimesiss/ticket.png', alt: 'Attendee ticket with personal QR code on a phone', caption: 'Every attendee gets a personal QR ticket.', frame: 'phone' },
+    { src: '/projects/asmm-mimesiss/scanner.png', alt: 'Staff QR scanner at the door, with the manual lookup fallback', caption: 'Staff scan at the door; browsers without BarcodeDetector fall back to manual lookup.', frame: 'phone' },
+    { src: '/projects/asmm-mimesiss/story.png', alt: 'One of the scroll-told ASMM project pages', wide: true },
+    { src: '/projects/asmm-mimesiss/lighthouse.png', alt: 'Lighthouse report for an event page after the performance work', caption: 'Event pages after the performance pass.', frame: 'figure' },
+  ],
   link: { label: 'asmm.ro', href: 'https://asmm.ro' },
   result: 'LCP 8 s → under 4 s',
   metrics: [

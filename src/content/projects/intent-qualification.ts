@@ -10,6 +10,13 @@ export const intentQualification: Project = {
   role: 'Built for Veridion', // TODO confirm
   stack: ['Python', 'LLMs', 'BM25', 'Embeddings', 'Reciprocal rank fusion'],
   accent: '#e0a94a',
+  medium: 'web',
+  cover: { src: '/projects/intent-qualification/cover.png', alt: 'Search screen with a natural-language query and ranked companies' },
+  gallery: [
+    { src: '/projects/intent-qualification/pipeline.png', alt: 'Diagram of the four stages: parse, filter, rank, qualify', caption: 'Each query only goes as deep as it needs to.', frame: 'figure', wide: true },
+    { src: '/projects/intent-qualification/results.png', alt: 'Ranked results with the reason each company matched' },
+    { src: '/projects/intent-qualification/eval.png', alt: 'Evaluation chart: precision per stage', frame: 'figure' },
+  ],
   result: '$0.0004 · 200 ms per query',
   metrics: [
     { label: 'Query parsing cost', value: '≈ $0.0004', method: 'Per query, LLM parsing stage' },

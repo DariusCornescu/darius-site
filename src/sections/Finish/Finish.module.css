@@ -1,6 +1,6 @@
 .finish { position: relative; padding: 18vh var(--gutter) 90px; display: grid; gap: 28px; background: var(--bg); overflow: clip; }
 .finish > :not(svg) { position: relative; }
-.finish > .mono { color: var(--signal); }
+.finish > :global(.mono) { color: var(--signal); }
 .finish > .tape { position: absolute; top: 12vh; left: 0; right: 0; height: 6px; background: var(--signal); }
 .finish h2 { font-size: clamp(90px, 16vw, 260px); }
 .finishGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 24px; }

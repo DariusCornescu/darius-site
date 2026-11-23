@@ -1,8 +1,8 @@
 .direction { position: relative; overflow: clip; padding: clamp(96px, 18vh, 180px) var(--gutter); background: var(--surface); display: grid; gap: 28px; }
 .direction > :not(svg) { position: relative; }
-.direction > .mono { color: var(--signal); }
+.direction > :global(.mono) { color: var(--signal); }
 .direction h2 { font-size: clamp(56px, 8vw, 132px); max-width: 12ch; }
 .body { display: grid; gap: 18px; max-width: 44ch; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3; }
 .focus { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; }
 .focus li { display: flex; align-items: baseline; gap: 10px; }
-.focus .timing { color: var(--signal); font-size: 18px; }
+.focus :global(.timing) { color: var(--signal); font-size: 18px; }

@@ -37,7 +37,7 @@
     repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 16%, transparent) 0 1px, transparent 1px 11px),
     color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
-.placeholder .mono { color: var(--accent); }
+.placeholder :global(.mono) { color: var(--accent); }
 .placeholder p { max-width: 32ch; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.3; color: var(--fg); }
 .placeholder code { color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .phone .placeholder { padding-top: 48px; }

@@ -1,6 +1,11 @@
 // All the site's words and facts live here. Change this file, not the components.
 // Items marked TODO need a fact or a choice only Darius can give.
 
+// The public address of the site. Set NEXT_PUBLIC_SITE_URL in the deployment.
+export const site = {
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+}
+
 export const person = {
   name: 'Darius Cornescu',
   fullName: 'Darius Constantin Cornescu',
@@ -9,6 +14,10 @@ export const person = {
   intro:
     'I spent years learning to be fast for 60 metres. Now I build products: medical platforms, AI pipelines and event systems. Same habits, different track.',
   location: 'Cluj-Napoca, Romania', // TODO confirm
+  nationality: 'ROU',
+  honour: 'Romanian U20 indoor champion, 60 m',
+  availability: '', // TODO e.g. 'Available for freelance work from Q1 2027'. Hidden while empty.
+  cv: '', // TODO path to the CV, e.g. '/darius-cornescu-cv.pdf' (file goes in public/). Hidden while empty.
   email: 'hello@example.com', // TODO real contact address
   links: [
     { label: 'World Athletics', href: 'https://worldathletics.org/athletes/romania/darius-constantin-cornescu-14988725' },
@@ -73,10 +82,19 @@ export const athletics = {
   ],
 }
 
+// What I'm doing right now. Shown next to the contact details.
+export const now = [
+  'Researching skin-lesion segmentation and classification for DermaLens 2.0.', // TODO confirm
+  'Building clinic software at KlusAI.', // TODO confirm what you want to say publicly
+]
+
 export const bridge =
   'Sprinting taught me that speed is built from details nobody sees: the start, the drive, the last ten metres. I build software the same way. Small, measured, repeated until it is fast.'
 
 export type ProjectChapter = { title: string; body: string }
+// A measured result, written like a line on a results sheet: say what was
+// measured, the number, what it was before, and how it was measured.
+export type ProjectMetric = { label: string; value: string; baseline?: string; method?: string }
 export type Project = {
   slug: string
   name: string
@@ -89,6 +107,8 @@ export type Project = {
   accent: string
   chapters: ProjectChapter[]
   link?: { label: string; href: string }
+  result?: string // the one headline number, shown on the project card
+  metrics?: ProjectMetric[] // TODO add real, sourced numbers for the projects that have none yet
 }
 
 export const projects: Project[] = [
@@ -103,6 +123,11 @@ export const projects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB', 'Clerk', 'Stripe', 'Three.js', 'Vercel'],
     accent: '#2f5bd3',
     link: { label: 'asmm.ro', href: 'https://asmm.ro' },
+    result: 'LCP 8 s → under 4 s',
+    metrics: [
+      { label: 'Largest Contentful Paint', value: '< 4 s', baseline: '≈ 8 s', method: 'Lighthouse, event pages' },
+      { label: 'Cumulative Layout Shift', value: '0', method: 'Lighthouse, event pages' },
+    ],
     chapters: [
       { title: 'The problem', body: 'Workshops, payments and attendance lived in spreadsheets and chat threads. Organisers needed one place, and attendees needed a ticket that worked at the door.' },
       { title: 'What I built', body: 'Sign-up, workshop registration within limits and windows, Stripe payments, a personal QR code per attendee, and a phone scanner for staff with a manual fallback for browsers without BarcodeDetector.' },
@@ -136,6 +161,12 @@ export const projects: Project[] = [
     role: 'Built for Veridion', // TODO confirm
     stack: ['Python', 'LLMs', 'BM25', 'Embeddings', 'Reciprocal rank fusion'],
     accent: '#c27c0e',
+    result: '$0.0004 · 200 ms per query',
+    metrics: [
+      { label: 'Query parsing cost', value: '≈ $0.0004', method: 'Per query, LLM parsing stage' },
+      { label: 'Query parsing latency', value: '≈ 200 ms', method: 'Per query, LLM parsing stage' },
+      { label: 'Hard filters', value: '< 1 ms', method: 'Across all 477 companies' },
+    ],
     chapters: [
       { title: 'Understand the question', body: 'An LLM turns the sentence into structured filters and semantic signals, then regex and a taxonomy validate them. About $0.0004 and 200 ms.' },
       { title: 'Cheap checks first', body: 'Location, revenue, headcount and industry codes filter the 477 companies in under a millisecond.' },

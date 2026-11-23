@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { Archivo, Doto, Inter, JetBrains_Mono } from 'next/font/google'
+import { Big_Shoulders, Doto, Inter, JetBrains_Mono } from 'next/font/google'
 import SmoothScroll from '@/components/SmoothScroll'
 import { person, site } from '@/lib/content'
 import './globals.css'
 
-// Archivo has a width axis: we squeeze it for the big sprint-style headlines.
-const display = Archivo({ variable: '--font-display', subsets: ['latin', 'latin-ext'], axes: ['wdth'] })
+// Big Shoulders is a condensed, stadium-signage face. Headlines and big numbers only.
+// The optical-size axis gives large text the tighter Display cut automatically.
+const display = Big_Shoulders({ variable: '--font-display', subsets: ['latin', 'latin-ext'], axes: ['opsz'] })
 const body = Inter({ variable: '--font-body', subsets: ['latin', 'latin-ext'] })
 const mono = JetBrains_Mono({ variable: '--font-mono', subsets: ['latin', 'latin-ext'] })
 // Doto is a dot-matrix face, like a stadium timing board. Numbers only.

@@ -42,9 +42,8 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display), sans-serif;
-  font-stretch: 72%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  letter-spacing: 0;
   line-height: 0.92;
   margin: 0;
   text-transform: uppercase;

@@ -6,14 +6,14 @@
 
 .intro { padding: 10vh var(--gutter) 14vh; display: grid; gap: 26px; }
 .intro > :global(.mono) { color: var(--accent); }
-.intro h1 { font-size: clamp(72px, 13vw, 220px); font-stretch: 62%; line-height: 0.84; }
+.intro h1 { font-size: clamp(72px, 13vw, 220px); line-height: 0.84; }
 .line { display: inline-block; overflow: clip; margin-right: 0.2em; }
 .line span { display: inline-block; }
 .intro > p { max-width: 640px; font-size: clamp(18px, 1.6vw, 22px); }
 /* The results sheet: laid out like an official competition document. */
 .sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
 .band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
-.band strong { font: 800 clamp(20px, 2vw, 28px)/1 var(--font-display), sans-serif; font-stretch: 72%; text-transform: uppercase; }
+.band strong { font: 900 clamp(20px, 2vw, 28px)/1 var(--font-display), sans-serif; text-transform: uppercase; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin: 0; }
 .tableWrap { overflow-x: auto; }
 .results { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
@@ -53,7 +53,7 @@
 .panelNote { position: relative; color: rgb(255 255 255 / 0.85) !important; }
 
 .copy { position: relative; display: grid; gap: 24px; }
-.number { font: 800 clamp(90px, 10vw, 170px)/0.8 var(--font-display), sans-serif; font-stretch: 62%; color: var(--accent); font-variant-numeric: tabular-nums; }
+.number { font: 900 clamp(90px, 10vw, 170px)/0.8 var(--font-display), sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; }
 .chapters { position: relative; min-height: 440px; }
 .chapter { position: absolute; inset: 0; display: grid; align-content: start; gap: 16px; }
 .chapter h2 { font-size: clamp(36px, 3.8vw, 60px); }
@@ -68,7 +68,7 @@
   background: var(--ink);
   color: var(--paper);
 }
-.next strong { font: 800 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; font-stretch: 62%; text-transform: uppercase; transition: color calc(0.4s * var(--motion)) var(--ease), transform calc(0.6s * var(--motion)) var(--ease); }
+.next strong { font: 900 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; text-transform: uppercase; transition: color calc(0.4s * var(--motion)) var(--ease), transform calc(0.6s * var(--motion)) var(--ease); }
 .next:hover strong { color: var(--next); transform: translateX(16px); }
 
 /* Small screens: no pinning. The chapters are a normal reading flow. */

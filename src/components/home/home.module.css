@@ -20,9 +20,8 @@
   z-index: 1;
   align-self: center;
   font-size: clamp(76px, 17.5vw, 300px);
-  font-stretch: 62%;
   line-height: 0.82;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 .heroWord { display: block; overflow: clip; padding-bottom: 0.02em; }
 .heroWord:last-child { color: var(--track); padding-left: 0.6em; }
@@ -56,9 +55,8 @@
 .moment { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; gap: 28px; }
 .momentStat { display: grid; align-content: center; gap: 6px; }
 .momentStat strong {
-  font: 800 clamp(120px, 22vw, 360px)/0.8 var(--font-display), sans-serif;
-  font-stretch: 62%;
-  letter-spacing: -0.03em;
+  font: 900 clamp(120px, 22vw, 360px)/0.8 var(--font-display), sans-serif;
+  letter-spacing: 0;
   color: var(--paper);
   font-variant-numeric: tabular-nums;
 }
@@ -81,8 +79,8 @@
   padding: 18px 0;
   border-bottom: 1px solid var(--line-light);
 }
-.pbEvent { font: 700 clamp(22px, 2.4vw, 34px)/1 var(--font-display), sans-serif; font-stretch: 72%; text-transform: uppercase; }
-.pbMark { font: 800 clamp(36px, 4.4vw, 68px)/1 var(--font-display), sans-serif; font-stretch: 62%; color: var(--track); font-variant-numeric: tabular-nums; }
+.pbEvent { font: 700 clamp(22px, 2.4vw, 34px)/1 var(--font-display), sans-serif; text-transform: uppercase; }
+.pbMark { font: 900 clamp(36px, 4.4vw, 68px)/1 var(--font-display), sans-serif; color: var(--track); font-variant-numeric: tabular-nums; }
 .pbMeta { color: rgb(242 237 228 / 0.55) !important; }
 
 /* ---------- Bridge: 50 m ---------- */
@@ -91,8 +89,7 @@
 .bridge p {
   max-width: 1100px;
   font: 600 clamp(30px, 4.4vw, 68px)/1.08 var(--font-display), sans-serif;
-  font-stretch: 85%;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 /* ---------- Projects: 60 m ---------- */
@@ -123,8 +120,7 @@
   position: absolute;
   left: 18px;
   bottom: -0.12em;
-  font: 800 clamp(120px, 14vw, 200px)/1 var(--font-display), sans-serif;
-  font-stretch: 62%;
+  font: 900 clamp(120px, 14vw, 200px)/1 var(--font-display), sans-serif;
   color: rgb(255 255 255 / 0.9);
   transition: transform calc(0.6s * var(--motion)) var(--ease);
 }
@@ -145,15 +141,15 @@
 .finish { position: relative; padding: 18vh var(--gutter) 90px; display: grid; gap: 28px; background: var(--paper); }
 .finish > .mono { color: var(--track); }
 .tape { position: absolute; top: 12vh; left: 0; right: 0; height: 6px; background: var(--track); }
-.finish h2 { font-size: clamp(90px, 16vw, 260px); font-stretch: 62%; }
+.finish h2 { font-size: clamp(90px, 16vw, 260px); }
 .finishGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 24px; }
-.mail { font: 700 clamp(24px, 3vw, 44px)/1.1 var(--font-display), sans-serif; font-stretch: 80%; border-bottom: 2px solid var(--track); }
+.mail { font: 700 clamp(24px, 3vw, 44px)/1.1 var(--font-display), sans-serif; border-bottom: 2px solid var(--track); }
 .mailActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .action { padding: 9px 12px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; transition: background calc(0.3s * var(--motion)) var(--ease), color calc(0.3s * var(--motion)) var(--ease); }
 .action:hover { background: var(--ink); color: var(--paper); }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .now { margin-top: 36px; display: grid; gap: 8px; max-width: 460px; }
-.now h3 { font-family: var(--font-mono), monospace; font-stretch: 100%; font-weight: 400; line-height: 1.6; letter-spacing: 0.08em; color: var(--track); }
+.now h3 { font-family: var(--font-mono), monospace; font-weight: 400; line-height: 1.6; letter-spacing: 0.08em; color: var(--track); }
 .now ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; margin: 28px 0 0; padding: 0; list-style: none; }
 .links a:hover { color: var(--track); }

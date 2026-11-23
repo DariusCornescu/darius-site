@@ -1,11 +1,11 @@
 import { ImageResponse } from 'next/og'
-import { athletics, person } from '@/lib/content'
+import { athletics, person } from '@/content'
 
 export const alt = `${person.name}: ${person.tagline}`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-// Colours mirror the :root tokens in globals.css. The image is rendered
+// Colours mirror the :root tokens in design/tokens.css. The image is rendered
 // outside the page, so CSS variables are not available here.
 const paper = '#f2ede4'
 const ink = '#121212'

@@ -1,18 +1,18 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { athletics, now, person, skills } from '@/lib/content'
-import styles from './home.module.css'
+import { useState } from 'react'
+import { athletics, now, person, skills } from '@/content'
+import { useMotion } from '@/motion/useMotion'
+import { finishMotion } from './finish.motion'
+import styles from './Finish.module.css'
 
 // A first message that already answers what I would ask back.
 const briefBody = ['Scope:', '', 'Budget:', '', 'Timeline:', '', 'Your timezone:', ''].join('\n')
 const brief = `mailto:${person.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(briefBody)}`
 
-// Chapter 100 m: the finish line. The word breaks the tape, then the contact
-// block develops left to right, the way a photo-finish image is read.
+// Chapter 100 m: the finish line. Contact, what I am doing now, and skills.
 export default function Finish() {
-  const root = useRef<HTMLElement>(null)
+  const root = useMotion<HTMLElement>(finishMotion)
   const [copied, setCopied] = useState(false)
 
   async function copyEmail() {
@@ -24,20 +24,6 @@ export default function Finish() {
       // Clipboard access can be refused; the address is on screen to select.
     }
   }
-
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 20%', scrub: true } })
-        .from('[data-tape]', { scaleX: 0, transformOrigin: 'left', ease: 'none' })
-        .from('[data-finish]', { xPercent: -30, opacity: 0, ease: 'none' }, 0)
-      gsap.from('[data-develop]', {
-        clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'power2.inOut',
-        scrollTrigger: { trigger: root.current, start: 'top 55%' },
-      })
-    }, root)
-    return () => mm.revert()
-  }, [])
 
   return (
     <section ref={root} id="finish" className={styles.finish} aria-labelledby="finish-title">

@@ -1,11 +1,12 @@
-import Hero from '@/components/home/Hero'
-import Athletics from '@/components/home/Athletics'
-import Bridge from '@/components/home/Bridge'
-import Projects from '@/components/home/Projects'
-import Finish from '@/components/home/Finish'
-import RaceProgress from '@/components/RaceProgress'
+import RaceProgress from '@/components/RaceProgress/RaceProgress'
+import Athletics from '@/sections/Athletics/Athletics'
+import Bridge from '@/sections/Bridge/Bridge'
+import Finish from '@/sections/Finish/Finish'
+import Hero from '@/sections/Hero/Hero'
+import Projects from '@/sections/Projects/Projects'
 
 // The homepage is one 100 m race: start, drive phase, transition, top speed, finish.
+// To reorder the page, reorder the sections below.
 export default function Home() {
   return (
     <main>

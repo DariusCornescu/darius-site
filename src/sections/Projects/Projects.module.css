@@ -1,0 +1,54 @@
+.projects { overflow: clip; background: var(--paper-2); }
+.rail { display: flex; align-items: stretch; gap: 28px; height: 100svh; padding: 88px var(--gutter) 72px; width: max-content; }
+.projectsIntro { width: min(420px, 80vw); display: grid; align-content: center; gap: 22px; padding-right: 40px; }
+.projectsIntro .mono { color: var(--track); }
+.projectsIntro h2 { font-size: clamp(64px, 8vw, 140px); }
+.projectsIntro p { color: var(--muted); max-width: 320px; }
+
+.card {
+  width: min(460px, 82vw);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform calc(0.5s * var(--motion)) var(--ease), box-shadow calc(0.5s * var(--motion)) var(--ease);
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -30px rgb(18 18 18 / 0.35); }
+.cardVisual {
+  position: relative;
+  min-height: 200px;
+  background: var(--accent);
+  overflow: hidden;
+  background-image: repeating-linear-gradient(0deg, transparent 0 38px, rgb(255 255 255 / 0.14) 38px 39px);
+}
+.cardIndex {
+  position: absolute;
+  left: 18px;
+  bottom: -0.12em;
+  font: 900 clamp(120px, 14vw, 200px)/1 var(--font-display), sans-serif;
+  color: rgb(255 255 255 / 0.9);
+  transition: transform calc(0.6s * var(--motion)) var(--ease);
+}
+.card:hover .cardIndex { transform: translateX(14px); }
+.cardStatus { position: absolute; top: 16px; right: 16px; padding: 6px 10px; background: rgb(255 255 255 / 0.92); color: var(--ink); }
+.cardBody { display: grid; gap: 12px; padding: 22px 22px 24px; }
+.cardBody > .mono:first-child { color: var(--muted); font-size: 11px; }
+.cardBody h3 { font-size: clamp(30px, 2.8vw, 42px); }
+.cardBody p { font-size: 18px; line-height: 1.4; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.stack li { padding: 4px 8px; border: 1px solid var(--line); font-size: 10px; }
+.cardResult { display: grid; gap: 2px; padding: 10px 0; border-block: 1px solid var(--line); }
+.cardResult .mono { color: var(--muted); font-size: 10px; }
+.cardResult strong { font-size: 19px; line-height: 1.2; color: var(--ink); }
+.cardMore { color: var(--accent); font-weight: 600; }
+
+/* Small screens and reduced motion: the cards stack instead of running sideways. */
+@media (max-width: 799px) {
+  .rail { flex-direction: column; height: auto; width: auto; padding: 72px var(--gutter); }
+  .projectsIntro, .card { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail { flex-direction: column; height: auto; width: auto; }
+  .projectsIntro, .card { width: 100%; }
+}

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
-import ProjectStory from '@/components/project/ProjectStory'
-import { person, projects } from '@/lib/content'
+import { person, projects } from '@/content'
+import ProjectStory from '@/sections/ProjectStory/ProjectStory'
 
 export function generateStaticParams() {
   return projects.map(project => ({ slug: project.slug }))

@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { athletics } from '@/lib/content'
+import { athletics } from '@/content'
+import { ScrollTrigger } from '@/motion/gsap'
 import styles from './RaceProgress.module.css'
 
 // A 100 m race as the page's progress bar: the top of the page is the start

@@ -2,10 +2,7 @@
 
 import { useEffect } from 'react'
 import Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap, ScrollTrigger } from './gsap'
 
 // Lenis gives the smooth, weighted scroll; GSAP's ticker drives it so
 // ScrollTrigger and Lenis always agree on the scroll position.

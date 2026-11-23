@@ -1,0 +1,25 @@
+/* Design tokens: every colour, the page gutter and the motion settings.
+   Components use these variables and never hardcode a colour. */
+
+/* Palette: warm paper, ink, and the red of a tartan track. */
+:root {
+  --paper: #f2ede4;
+  --paper-2: #e8e1d5;
+  --ink: #121212;
+  --ink-2: #1c1b19;
+  --muted: #6d675d;
+  --track: #c8442b;
+  --track-soft: #e7a08f;
+  --line: rgb(18 18 18 / 0.14);
+  --line-light: rgb(242 237 228 / 0.16);
+
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion is opt-in: transition durations are multiplied by this, and it
+     only becomes 1 when the visitor has not asked for reduced motion. */
+  --motion: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion: 1; }
+}

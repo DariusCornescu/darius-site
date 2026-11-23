@@ -1,53 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { useLayoutEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { gsap } from 'gsap'
-import { projects } from '@/lib/content'
-import styles from './home.module.css'
+import { projects } from '@/content'
+import { useMotion } from '@/motion/useMotion'
+import { projectsMotion } from './projects.motion'
+import styles from './Projects.module.css'
 
-// Chapter 60 m: top speed. The section pins and the projects run past
-// sideways; each card tilts slightly as it enters, like a lane passing by.
+// Chapter 60 m: top speed. One card per project, each linking to its story.
 export default function Projects() {
-  const root = useRef<HTMLElement>(null)
-  const rail = useRef<HTMLDivElement>(null)
-
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 800px)', () => {
-      const track = rail.current!
-      const distance = () => track.scrollWidth - window.innerWidth
-      const run = gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      })
-      gsap.utils.toArray<HTMLElement>('[data-card]').forEach(card => {
-        gsap.from(card, {
-          rotate: 4, yPercent: 8, opacity: 0.3, ease: 'power2.out',
-          scrollTrigger: { trigger: card, containerAnimation: run, start: 'left 95%', end: 'left 55%', scrub: true },
-        })
-      })
-    })
-    mm.add('(prefers-reduced-motion: no-preference) and (max-width: 799px)', () => {
-      gsap.utils.toArray<HTMLElement>('[data-card]').forEach(card => {
-        gsap.from(card, { y: 60, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } })
-      })
-    })
-    return () => mm.revert()
-  }, [])
+  const root = useMotion<HTMLElement>(projectsMotion)
 
   return (
     <section ref={root} id="projects" className={styles.projects} aria-labelledby="projects-title">
-      <div ref={rail} className={styles.rail}>
+      <div className={styles.rail} data-rail>
         <div className={styles.projectsIntro}>
           <span className="mono">60 m · Top speed</span>
           <h2 id="projects-title">Things<br />I build</h2>

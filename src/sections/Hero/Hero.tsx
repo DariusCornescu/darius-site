@@ -1,31 +1,16 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
 import LaneField from '@/components/LaneField/LaneField'
-import { person } from '@/lib/content'
-import styles from './home.module.css'
+import { person } from '@/content'
+import { useMotion } from '@/motion/useMotion'
+import { heroMotion } from './hero.motion'
+import styles from './Hero.module.css'
 
-// Chapter 0 m: the start. Letters drive out of the blocks over a field of
-// lanes that bends around the pointer, then the name lifts away and the lanes
-// fade as you scroll. Who this is and what he does is readable from the first
+// Chapter 0 m: the start. The name sits over a field of lanes that bends
+// around the pointer. Who this is and what he does is readable from the first
 // frame: only the big name animates in.
 export default function Hero() {
-  const root = useRef<HTMLElement>(null)
-
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('[data-char]', { yPercent: 110, duration: 1.1, stagger: 0.03, delay: 0.15, ease: 'expo.out' })
-
-      gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
-        .to('[data-name]', { yPercent: -35, ease: 'none' }, 0)
-        .to('[data-lanes]', { opacity: 0, ease: 'none' }, 0)
-        .to('[data-fade]', { autoAlpha: 0, ease: 'none' }, 0)
-    }, root)
-    return () => mm.revert()
-  }, [])
-
+  const root = useMotion<HTMLElement>(heroMotion)
   const [first, last] = person.name.toUpperCase().split(' ')
 
   return (

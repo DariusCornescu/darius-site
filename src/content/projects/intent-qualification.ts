@@ -9,7 +9,7 @@ export const intentQualification: Project = {
   year: '2026',
   role: 'Built for Veridion', // TODO confirm
   stack: ['Python', 'LLMs', 'BM25', 'Embeddings', 'Reciprocal rank fusion'],
-  accent: '#c27c0e',
+  accent: '#e0a94a',
   result: '$0.0004 · 200 ms per query',
   metrics: [
     { label: 'Query parsing cost', value: '≈ $0.0004', method: 'Per query, LLM parsing stage' },

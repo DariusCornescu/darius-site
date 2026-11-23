@@ -9,7 +9,7 @@ export const listmanager: Project = {
   year: '2025',
   role: 'Mobile & backend developer', // TODO confirm
   stack: ['Android (native)', 'Flutter UI', 'FastAPI', 'PDF generation'],
-  accent: '#7a4fd1',
+  accent: '#b59cff',
   chapters: [
     { title: 'The problem', body: 'Store staff wrote missing products on paper, then rewrote them per distributor. Slow, and things got lost.' },
     { title: 'Speak, don’t type', body: 'Voice commands add items while walking. Unknown products can be added on the spot with their distributor.' },

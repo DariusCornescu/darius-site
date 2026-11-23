@@ -9,7 +9,7 @@ export const asmmMimesiss: Project = {
   year: '2025–2026',
   role: 'Full-stack developer & designer', // TODO confirm role
   stack: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB', 'Clerk', 'Stripe', 'Three.js', 'Vercel'],
-  accent: '#2f5bd3',
+  accent: '#7fa2ff',
   link: { label: 'asmm.ro', href: 'https://asmm.ro' },
   result: 'LCP 8 s → under 4 s',
   metrics: [

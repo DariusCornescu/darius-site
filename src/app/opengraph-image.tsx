@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { athletics, person } from '@/content'
+import { person } from '@/content'
 
 export const alt = `${person.name}: ${person.tagline}`
 export const size = { width: 1200, height: 630 }
@@ -7,24 +7,25 @@ export const contentType = 'image/png'
 
 // Colours mirror the :root tokens in design/tokens.css. The image is rendered
 // outside the page, so CSS variables are not available here.
-const paper = '#f2ede4'
-const ink = '#121212'
-const track = '#c8442b'
+const bg = '#0f140e'
+const fg = '#e4e8d6'
+const muted = '#9aa58a'
+const signal = '#b5c96a'
 
 export default function Image() {
-  const best = athletics.personalBests[0]
+  const [first, last] = person.name.toUpperCase().split(' ')
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 64, background: paper, color: ink }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, letterSpacing: 2 }}>
-          <span>{person.nationality} · {person.location.toUpperCase()}</span>
-          <span style={{ color: track }}>{best.event} · {best.mark}</span>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 64, background: bg, color: fg }}>
+        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 2, color: muted }}>
+          <span style={{ color: signal }}>darius@track</span>
+          <span>:~$ whoami</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 150, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
-          <span>{person.name.split(' ')[0].toUpperCase()}</span>
-          <span style={{ color: track }}>{person.name.split(' ')[1].toUpperCase()}</span>
+          <span>{first}</span>
+          <span style={{ color: signal }}>{last}</span>
         </div>
-        <div style={{ display: 'flex', borderTop: `6px solid ${track}`, paddingTop: 24, fontSize: 34 }}>{person.tagline}</div>
+        <div style={{ display: 'flex', borderTop: `6px solid ${signal}`, paddingTop: 24, fontSize: 34 }}>{person.tagline}</div>
       </div>
     ),
     size,

@@ -3,6 +3,7 @@
 
 export const person = {
   name: 'Darius Cornescu',
+  handle: 'darius@track', // shown as the terminal user in the prompt and the status bar
   fullName: 'Darius Constantin Cornescu',
   born: '2004-09-27',
   tagline: 'Sprinter turned software builder.',

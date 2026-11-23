@@ -18,6 +18,7 @@ The rule that keeps it easy to change: **every kind of change has one place.**
 | change how a section animates           | that section's `*.motion.ts`                                |
 | tune the lane field in the hero         | `settings` in `src/components/LaneField/field.ts`           |
 | move or reshape the contour maps        | the `ContourField` props in Bridge and Finish               |
+| rename a section in the status bar      | that section's `data-status` attribute                      |
 
 ## Layout
 

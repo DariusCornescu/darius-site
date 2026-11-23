@@ -1,8 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import ContourField from '@/components/ContourField/ContourField'
-import { athletics, now, person, skills } from '@/content'
+import { now, person, skills } from '@/content'
 import { useMotion } from '@/motion/useMotion'
 import { finishMotion } from './finish.motion'
 import styles from './Finish.module.css'
@@ -62,10 +63,7 @@ export default function Finish() {
 
       <footer className={styles.footer}>
         <span className="mono">© {person.fullName}</span>
-        <span className="mono">
-          Results:{' '}
-          {athletics.sources.map((s, i) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label}{i < athletics.sources.length - 1 ? ', ' : ''}</a>)}
-        </span>
+        <Link href="/about" className="mono">About and athlete profile →</Link>
       </footer>
     </section>
   )

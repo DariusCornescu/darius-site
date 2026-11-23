@@ -1,0 +1,39 @@
+.work { padding: clamp(72px, 14vh, 140px) var(--gutter) clamp(72px, 12vh, 120px); background: var(--bg); display: grid; gap: clamp(48px, 8vh, 88px); }
+
+.head { display: grid; gap: 18px; max-width: 760px; }
+.head .mono { color: var(--signal); }
+.head h2 { font-size: clamp(64px, 9vw, 150px); }
+.head p { color: var(--muted); max-width: 44ch; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(64px, 12vh, 140px); }
+
+/* Cover and text side by side; every second project mirrors the layout. */
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.item:nth-child(even) .link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.item:nth-child(even) .cover { order: 2; }
+
+.cover { transition: transform calc(0.6s * var(--motion)) var(--ease); }
+.link:hover .cover { transform: translateY(-6px); }
+
+.info { display: grid; gap: 14px; align-content: center; }
+.info > .mono { color: var(--muted); }
+.index { font-size: 28px; color: var(--accent); }
+.info h3 { font-size: clamp(44px, 5vw, 84px); transition: color calc(0.3s * var(--motion)) var(--ease); }
+.link:hover h3 { color: var(--accent); }
+.pitch { max-width: 40ch; }
+.result { display: grid; gap: 2px; padding: 10px 0; border-block: 1px solid var(--line); max-width: 40ch; }
+.result .mono { color: var(--muted); font-size: 10px; }
+.result strong { font-size: 19px; line-height: 1.2; color: var(--fg); }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stack li { padding: 4px 8px; border: 1px solid var(--line-strong); font-size: 10px; color: var(--muted); }
+.more { color: var(--accent); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .link, .item:nth-child(even) .link { grid-template-columns: minmax(0, 1fr); }
+  .item:nth-child(even) .cover { order: 0; }
+}

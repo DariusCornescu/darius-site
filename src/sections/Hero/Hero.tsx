@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import LaneField from '@/components/LaneField/LaneField'
 import { person } from '@/content'
 import { useMotion } from '@/motion/useMotion'
@@ -20,8 +21,8 @@ export default function Hero() {
       <header className={styles.topbar} data-fade>
         <span className="mono">{person.name}</span>
         <nav className="mono" aria-label="Chapters">
-          <a href="#track">Track</a>
-          <a href="#projects">Projects</a>
+          <a href="#work">Work</a>
+          <Link href="/about">About</Link>
           <a href="#finish">Contact</a>
         </nav>
       </header>

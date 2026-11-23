@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The on-screen route indicator in `next dev` sits over the status bar.
+  // Compile and runtime errors still show without it.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
 };

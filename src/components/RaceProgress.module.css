@@ -24,4 +24,4 @@
   transform: translateX(calc(var(--p, 0) * (100cqw - 9px)));
 }
 .lane { container-type: inline-size; }
-.readout { min-width: 52px; text-align: right; }
+.readout { min-width: 15ch; text-align: right; font-size: 15px; white-space: nowrap; }

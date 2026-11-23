@@ -12,6 +12,13 @@
 
   --gutter: clamp(16px, 4.5vw, 64px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion is opt-in: transition durations are multiplied by this, and it
+     only becomes 1 when the visitor has not asked for reduced motion. */
+  --motion: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion: 1; }
 }
 
 *,
@@ -54,10 +61,14 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 
+/* Timing-board numerals. Only for times, distances and measured results. */
+.timing {
+  font-family: var(--font-timing), var(--font-mono), ui-monospace, monospace;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
 ::selection { background: var(--track); color: var(--paper); }
 
 :focus-visible { outline: 2px solid var(--track); outline-offset: 4px; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}

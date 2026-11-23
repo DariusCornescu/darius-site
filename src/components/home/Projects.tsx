@@ -63,6 +63,12 @@ export default function Projects() {
               <span className="mono">{project.kicker} · {project.year}</span>
               <h3>{project.name}</h3>
               <p>{project.pitch}</p>
+              {project.result && (
+                <p className={styles.cardResult}>
+                  <span className="mono">Result</span>
+                  <strong className="timing">{project.result}</strong>
+                </p>
+              )}
               <ul className={styles.stack}>{project.stack.slice(0, 5).map(item => <li key={item} className="mono">{item}</li>)}</ul>
               <span className={`mono ${styles.cardMore}`}>Read the story →</span>
             </div>

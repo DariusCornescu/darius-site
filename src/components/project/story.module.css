@@ -10,7 +10,21 @@
 .line { display: inline-block; overflow: clip; margin-right: 0.2em; }
 .line span { display: inline-block; }
 .intro > p { max-width: 640px; font-size: clamp(18px, 1.6vw, 22px); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin: 18px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+/* The results sheet: laid out like an official competition document. */
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
+.band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
+.band strong { font: 800 clamp(20px, 2vw, 28px)/1 var(--font-display), sans-serif; font-stretch: 72%; text-transform: uppercase; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin: 0; }
+.tableWrap { overflow-x: auto; }
+.results { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.results caption { text-align: left; padding-bottom: 8px; color: var(--accent) !important; }
+.results th, .results td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.results thead th { padding-block: 8px; border-bottom-color: var(--ink); font-weight: 500; }
+.results tbody th { font-weight: 600; }
+.resultValue { font-size: 22px; color: var(--accent); white-space: nowrap; }
+.splits { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.splits li { display: flex; align-items: baseline; gap: 8px; }
+.splits span { color: var(--accent); }
 .facts dd { margin: 4px 0 0; }
 .facts a { border-bottom: 1px solid var(--accent); }
 
@@ -54,14 +68,18 @@
   background: var(--ink);
   color: var(--paper);
 }
-.next strong { font: 800 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; font-stretch: 62%; text-transform: uppercase; transition: color 0.4s var(--ease), transform 0.6s var(--ease); }
+.next strong { font: 800 clamp(52px, 9vw, 150px)/0.9 var(--font-display), sans-serif; font-stretch: 62%; text-transform: uppercase; transition: color calc(0.4s * var(--motion)) var(--ease), transform calc(0.6s * var(--motion)) var(--ease); }
 .next:hover strong { color: var(--next); transform: translateX(16px); }
 
+/* Small screens: no pinning. The chapters are a normal reading flow. */
 @media (max-width: 799px) {
-  .stage { grid-template-columns: 1fr; grid-template-rows: 38svh 1fr; gap: 24px; padding: 56px var(--gutter) 64px; }
-  .panel { height: 100%; }
+  .stage { height: auto; grid-template-columns: 1fr; gap: 32px; padding: 56px var(--gutter) 64px; }
+  .panel { height: 38svh; }
+  .chapters { min-height: 0; }
+  .chapter { position: relative; inset: auto; margin-bottom: 40px; }
   .number { font-size: 72px; }
   .chapter p { font-size: 16px; }
+  .dots { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

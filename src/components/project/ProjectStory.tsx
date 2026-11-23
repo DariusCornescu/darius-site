@@ -8,9 +8,11 @@ import type { Project } from '@/lib/content'
 import RaceProgress from '@/components/RaceProgress'
 import styles from './story.module.css'
 
-// One project, told in chapters: the same pinned-stage idea as the ASMM
-// project pages, rebuilt on GSAP ScrollTrigger. The visual panel is a
-// placeholder: drop screenshots or video into it later.
+// One project. It opens like an official results sheet (entry, facts,
+// measured results, splits), then tells the story in chapters on a pinned
+// stage. On small screens and with reduced motion the chapters are a plain
+// reading flow. The visual panel is a placeholder: drop screenshots or video
+// into it later.
 export default function ProjectStory({ project, index, next }: { project: Project; index: number; next: Project }) {
   const root = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -22,7 +24,8 @@ export default function ProjectStory({ project, index, next }: { project: Projec
       gsap.timeline({ defaults: { ease: 'expo.out' } })
         .from('[data-title-line]', { yPercent: 110, duration: 1.1, stagger: 0.08 })
         .from('[data-intro-fade]', { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.08 }, 0.4)
-
+    }, root)
+    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 800px)', () => {
       const chapters = gsap.utils.toArray<HTMLElement>('[data-chapter]')
       const dots = gsap.utils.toArray<HTMLElement>('[data-dot]')
       gsap.set(chapters.slice(1), { autoAlpha: 0, y: 40 })
@@ -66,11 +69,47 @@ export default function ProjectStory({ project, index, next }: { project: Projec
         <span className="mono" data-intro-fade>{project.kicker} · {project.year}</span>
         <h1>{project.name.split(' ').map((word, i) => <span key={i} className={styles.line}><span data-title-line>{word}</span></span>)}</h1>
         <p data-intro-fade>{project.pitch}</p>
-        <dl className={styles.facts} data-intro-fade>
-          <div><dt className="mono">Role</dt><dd>{project.role}</dd></div>
-          <div><dt className="mono">Stack</dt><dd>{project.stack.join(' · ')}</dd></div>
-          {project.link && <div><dt className="mono">Live</dt><dd><a href={project.link.href} target="_blank" rel="noreferrer">{project.link.label} ↗</a></dd></div>}
-        </dl>
+        <div className={styles.sheet} data-intro-fade>
+          <header className={styles.band}>
+            <strong>Results sheet</strong>
+            <span className="mono">Entry {String(index + 1).padStart(2, '0')} · {project.year} · {project.status}</span>
+          </header>
+          <dl className={styles.facts}>
+            <div><dt className="mono">Role</dt><dd>{project.role}</dd></div>
+            <div><dt className="mono">Stack</dt><dd>{project.stack.join(' · ')}</dd></div>
+            {project.link && <div><dt className="mono">Live</dt><dd><a href={project.link.href} target="_blank" rel="noreferrer">{project.link.label} ↗</a></dd></div>}
+          </dl>
+          {project.metrics && (
+            <div className={styles.tableWrap}>
+              <table className={styles.results}>
+                <caption className="mono">Measured results</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="mono">Measure</th>
+                    <th scope="col" className="mono">Result</th>
+                    <th scope="col" className="mono">Before</th>
+                    <th scope="col" className="mono">How it was measured</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {project.metrics.map(metric => (
+                    <tr key={metric.label}>
+                      <th scope="row">{metric.label}</th>
+                      <td className={`timing ${styles.resultValue}`}>{metric.value}</td>
+                      <td>{metric.baseline ?? '—'}</td>
+                      <td>{metric.method ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <ol className={styles.splits} aria-label="Chapters">
+            {project.chapters.map((chapter, i) => (
+              <li key={chapter.title}><span className="timing">{String(i + 1).padStart(2, '0')}</span>{chapter.title}</li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section ref={stage} className={styles.stage} aria-label={`${project.name} story`}>

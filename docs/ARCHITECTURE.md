@@ -1,7 +1,9 @@
 # Architecture
 
-A personal site built with Next.js (App Router), GSAP and Lenis. The homepage is told as a
-100 m race; each project has a story page that opens with a results sheet.
+A personal site built with Next.js (App Router), GSAP and Lenis. The homepage leads with the
+work: hero, projects, where I'm heading, a one-line track record, contact. A status bar reads
+every page as a 100 m race (distance and time as you scroll). Each project has a story page with
+a results sheet and screenshots; the athletics career is an athlete profile on `/about`.
 
 The rule that keeps it easy to change: **every kind of change has one place.**
 
@@ -17,7 +19,11 @@ The rule that keeps it easy to change: **every kind of change has one place.**
 | change how a section looks              | that section's `*.module.css`                               |
 | change how a section animates           | that section's `*.motion.ts`                                |
 | tune the lane field in the hero         | `settings` in `src/components/LaneField/field.ts`           |
-| move or reshape the contour maps        | the `ContourField` props in Bridge and Finish               |
+| add a project screenshot                | put the file at the path its placeholder shows (`public/projects/<slug>/…`) |
+| plan a new screenshot                   | an entry in that project's `gallery` (or `cover`)           |
+| edit "Where I'm heading" or About text  | `direction` and `about` in `src/content/person.ts`          |
+| edit the athlete profile                | `src/content/athletics.ts`                                  |
+| move or reshape the contour maps        | the `ContourField` props in Direction and Finish            |
 | rename a section in the status bar      | that section's `data-status` attribute                      |
 
 ## Layout
@@ -52,6 +58,13 @@ Two exceptions, both commented where they occur: each project carries its own `a
 content file (set as `--accent` on its card and page; keep it at 4.5:1 or more against `--bg`),
 and `app/opengraph-image.tsx` repeats the colours because it renders outside the page.
 
+**Images.** Each project has a `medium` (`web`, `mobile`, `research`), a `cover` and a `gallery`.
+`Media` frames an image as a browser window, a phone or a plain figure, from the image's own
+`frame` or the project's medium. Pages call `withMediaStatus` (server only) to check which files
+exist in `public/`; a missing file renders as a labelled placeholder saying what to capture and
+where to save it, so the site can ship before every screenshot does. On a story page, one
+gallery image follows each chapter and the rest go to "More screens".
+
 **Textures.** `ContourField` draws a still topographic map behind a section from a seed; the
 grain over the whole page is `body::after` in `globals.css`.
 
@@ -59,7 +72,8 @@ grain over the whole page is `body::after` in `globals.css`.
 text), `--font-mono` (the `.mono` label class) and `--font-timing` (the `.timing` class, for
 times and measured results only). The body face has a single weight, so body text is never bold.
 
-**Sections.** Each section is a client component with three files. The component holds markup
+**Sections.** Sections without animation (Direction, TrackRecord, About) are plain server
+components with two files. Animated sections are client components with three files. The component holds markup
 only and calls `useMotion(sectionMotion)`, which returns the ref for its root element. Elements
 that are animated are marked with `data-*` attributes, and the motion file selects them by
 those attributes, scoped to the section root.
@@ -69,7 +83,7 @@ those attributes, scoped to the section root.
 - `*.motion.ts` files register everything inside `gsap.matchMedia()` using the queries exported
   from `src/motion/gsap.ts` (`MOTION`, `MOTION_WIDE`, `MOTION_NARROW`). With reduced motion
   nothing runs and the CSS shows a plain reading flow.
-- Pinned, scroll-driven layouts only run on wide screens.
+- Nothing is pinned any more; sections and screenshots rise in as they come into view.
 - CSS transitions multiply their duration by `var(--motion)`, which is `0` unless the visitor
   has no reduced-motion preference.
 - The lane field draws straight, still lines under reduced motion and pauses when off screen.

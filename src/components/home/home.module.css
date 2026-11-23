@@ -30,7 +30,7 @@
 .heroFoot { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .heroWho { display: grid; gap: 14px; }
 .heroId { color: var(--track); }
-.heroIntro { max-width: 440px; font-size: 18px; }
+.heroIntro { max-width: 440px; font-size: 24px; line-height: 1.25; }
 .heroAvailable { justify-self: start; padding: 6px 10px; border: 1px solid var(--track); color: var(--track); }
 .scrollCue { color: var(--muted); }
 
@@ -49,7 +49,7 @@
 .athHead { display: grid; align-content: start; gap: 18px; }
 .athHead .mono, .athletics .mono { color: var(--track-soft); }
 .athHead h2 { font-size: clamp(44px, 5.6vw, 92px); }
-.athHead p { color: rgb(242 237 228 / 0.72); max-width: 360px; font-size: 16px; }
+.athHead p { color: rgb(242 237 228 / 0.72); max-width: 360px; font-size: 20px; }
 
 .moments { position: relative; }
 .moment { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; gap: 28px; }
@@ -129,7 +129,7 @@
 .cardBody { display: grid; gap: 12px; padding: 22px 22px 24px; }
 .cardBody > .mono:first-child { color: var(--muted); font-size: 11px; }
 .cardBody h3 { font-size: clamp(30px, 2.8vw, 42px); }
-.cardBody p { font-size: 15px; line-height: 1.55; }
+.cardBody p { font-size: 18px; line-height: 1.4; }
 .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .stack li { padding: 4px 8px; border: 1px solid var(--line); font-size: 10px; }
 .cardResult { display: grid; gap: 2px; padding: 10px 0; border-block: 1px solid var(--line); }
@@ -155,7 +155,7 @@
 .links a:hover { color: var(--track); }
 .skills { margin: 0; display: grid; gap: 18px; }
 .skills dt { color: var(--muted); }
-.skills dd { margin: 4px 0 0; font-size: 18px; }
+.skills dd { margin: 4px 0 0; font-size: 22px; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 

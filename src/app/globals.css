@@ -33,9 +33,10 @@ html.lenis, html.lenis body { height: auto; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }

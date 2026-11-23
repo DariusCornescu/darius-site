@@ -15,7 +15,7 @@
 
 /* Phone: a rounded body with a thin bezel. Narrow, centred in its cell. */
 .phone { justify-items: center; }
-.phone .device { width: min(100%, 300px); padding: 10px; border: 1px solid var(--line-strong); border-radius: 36px; background: var(--surface); }
+.phone .device { width: min(100%, var(--phone-width, 300px)); padding: 10px; border: 1px solid var(--line-strong); border-radius: 36px; background: var(--surface); }
 .phone .screen { aspect-ratio: 9 / 19.5; border-radius: 26px; }
 .phone .device::before { content: ''; position: absolute; z-index: 1; top: 18px; left: 50%; width: 70px; height: 18px; translate: -50% 0; border-radius: 10px; background: var(--bg); }
 

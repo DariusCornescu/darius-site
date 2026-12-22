@@ -1,0 +1,180 @@
+/* The live mountain stays pinned behind the chapters. Nothing drawn over it may use
+   backdrop-filter, blend modes or masks: each forces a re-composite on every canvas frame. */
+.scene {
+  --stage-h: 100svh;
+  --shade: color-mix(in srgb, var(--bg) 70%, black);
+  /* Only a tight shadow: a wide blur freezes the page the first time each chapter is painted,
+     and the soft shade behind every text block already does that job. */
+  --text-shade: 0 1px 2px color-mix(in srgb, var(--shade) 80%, transparent);
+  position: relative; z-index: 1; isolation: isolate;
+  margin-top: calc(-1 * var(--nav-h)); background: var(--bg);
+  overflow-x: clip; /* the text shades run past the edge */
+}
+.stage { position: sticky; top: 0; height: var(--stage-h); overflow: hidden; }
+.plate, .world { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.world { display: block; opacity: 0; }
+/* Fades in only: when the scene goes away the still must be back at once. */
+.scene[data-live] .world { opacity: 1; transition: opacity .9s var(--ease); }
+/* Once the canvas covers the still there is no reason to keep painting it. */
+.scene[data-live] .plate { visibility: hidden; transition: visibility 0s 1s; }
+
+/* Light falloff for the text side and the altitude line; each text block carries its own shade. */
+.stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(48% 74% at 0 56%, color-mix(in srgb, var(--shade) 36%, transparent) 30%, transparent),
+    linear-gradient(0deg, color-mix(in srgb, var(--shade) 70%, transparent), transparent 17%);
+}
+/* Navigation at the very top, and the hand-over to the page at the very end. */
+.scene::before, .scene::after { content: ''; position: absolute; inset-inline: 0; z-index: 2; pointer-events: none; }
+.scene::before {
+  top: 0; height: calc(var(--nav-h) * 2.4);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--shade) 62%, transparent),
+    color-mix(in srgb, var(--shade) 44%, transparent) 26%,
+    color-mix(in srgb, var(--shade) 19%, transparent) 56%,
+    color-mix(in srgb, var(--shade) 5%, transparent) 82%,
+    transparent);
+}
+.scene::after { bottom: 0; height: 26svh; background: linear-gradient(0deg, var(--bg), transparent); }
+
+.altitude {
+  position: absolute; right: var(--gutter); bottom: 26px; z-index: 1;
+  display: flex; gap: 10px;
+  font: 400 13px/1.4 var(--font-mono); font-variant-numeric: tabular-nums;
+  color: var(--fg); text-shadow: var(--text-shade); pointer-events: none;
+}
+
+/* Years on the right edge: marks only, with the current year named and the rest on hover or focus. */
+.spineRail {
+  position: sticky; top: 0; height: var(--stage-h); margin-top: calc(-1 * var(--stage-h));
+  pointer-events: none; z-index: 8;
+}
+.spine { position: absolute; right: 12px; top: 50%; width: 44px; height: 322px; transform: translateY(-50%); pointer-events: auto; }
+.spineTrack { position: absolute; right: 6px; inset-block: 0; width: 1px; background: color-mix(in srgb, var(--fg) 50%, transparent); box-shadow: 0 0 4px var(--shade); }
+/* As tall as the track, so moving it by a share of its own height needs no layout. */
+.spineDot { position: absolute; inset: 0; }
+.spineDot::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 9px; height: 9px; border-radius: 50%;
+  transform: translate(-50%, 50%); background: var(--signal);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--shade) 70%, transparent);
+}
+.spineTick {
+  position: absolute; right: 0; width: 44px; height: 46px; transform: translateY(50%);
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 7px;
+}
+.spineTick i { width: 9px; height: 1px; background: var(--fg); box-shadow: 0 0 4px var(--shade); transform-origin: right; transition: transform .2s var(--ease); }
+.spineTick span {
+  position: absolute; right: 30px; white-space: nowrap; pointer-events: none;
+  padding: 3px 7px; border-radius: 4px; background: color-mix(in srgb, var(--shade) 72%, transparent);
+  font: 400 13px/1.3 var(--font-mono); color: var(--fg);
+  opacity: 0; transition: opacity .2s var(--ease);
+}
+.spineTick[data-active='true'] i, .spineTick:hover i { transform: scaleX(1.8); }
+.spineTick[data-active='true'] span, .spineTick:focus-visible span { opacity: 1; }
+.spineTick:focus-visible { outline-offset: -4px; }
+@media (hover: hover) {
+  .spine:hover .spineTick span { opacity: 1; }
+}
+
+.chapters {
+  position: relative; z-index: 5; margin-top: calc(-1 * var(--stage-h));
+  padding-inline: var(--gutter) max(calc(var(--gutter) + 40px), 132px);
+  /* The last stop holds the full frame before the page takes over. */
+  padding-bottom: 30svh;
+}
+.opening { min-height: 88svh; display: flex; align-items: flex-end; padding-bottom: 12svh; }
+.openingText, .card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-shadow: var(--text-shade); }
+.openingText { gap: 14px; }
+/* Shade that belongs to the text and scrolls with it, so the scene is clear between chapters. */
+.openingText::before, .card::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -70% -460px -70% calc(-1 * var(--gutter));
+  background: radial-gradient(farthest-side at 0 50%,
+    color-mix(in srgb, var(--shade) 66%, transparent) 0,
+    color-mix(in srgb, var(--shade) 63%, transparent) 36%,
+    color-mix(in srgb, var(--shade) 53%, transparent) 60%,
+    color-mix(in srgb, var(--shade) 28%, transparent) 79%,
+    color-mix(in srgb, var(--shade) 9%, transparent) 91%,
+    transparent 100%);
+}
+.years { font: 400 15px/1.4 var(--font-mono); }
+.opening h1 { font-size: clamp(52px, 8.2vw, 144px); letter-spacing: -.06em; line-height: .92; }
+.openingText > p:last-child { font-size: clamp(17px, 1.5vw, 23px); max-width: 40ch; }
+
+.chapter { min-height: 100svh; display: flex; align-items: center; justify-content: space-between; gap: clamp(28px, 4vw, 72px); }
+.card { flex: 0 1 520px; min-width: 0; gap: 15px; }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; font: 400 14px/1.5 var(--font-mono); }
+.meta b { font-weight: 400; font-size: 17px; }
+.turn { display: inline-flex; align-items: center; gap: 7px; }
+.turn i { font-style: normal; font-size: 10px; }
+.turn[data-turn='up'] i { color: var(--signal); }
+.card h2 { font-size: clamp(32px, 3.8vw, 60px); letter-spacing: -.05em; line-height: 1; }
+.body { font-size: clamp(16.5px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; }
+.fact { text-wrap: balance; font: 400 14px/1.5 var(--font-mono); }
+.fact span { display: inline-block; }
+.link {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.link:hover { text-decoration-thickness: 3px; }
+
+/* Plain paper prints. They sit to the right so the trail stays open in the middle of the frame. */
+.media { flex: 0 1 auto; min-width: 0; display: flex; align-items: flex-end; gap: clamp(12px, 1.4vw, 20px); }
+.photo {
+  flex: 0 1 auto; min-width: 0; width: min(240px, 34svh); padding: 7px 7px 0;
+  background: var(--fg); color: var(--on-signal);
+  box-shadow: 0 18px 40px -14px var(--shade);
+}
+.photo[data-wide] { width: min(340px, 52svh); }
+.photo > img { display: block; width: 100%; height: auto; background: var(--bg); }
+.photo figcaption { padding: 7px 2px 9px; font-size: 13px; line-height: 1.35; }
+
+/* One entrance for everything, tied to scroll. Without support, or without motion, content is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .media { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    /* Tabbing into a chapter that is still arriving must show it at once. */
+    .card:focus-within, .media:focus-within { animation: none; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+@media (max-width: 900px) {
+  /* Text and prints rest on the lower part of the frame; the mountain keeps the top. */
+  .chapter { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 18px; padding-block: 30svh max(56px, calc(env(safe-area-inset-bottom) + 48px)); }
+  .card { flex: none; gap: 10px; max-width: 560px; }
+  .media { flex: none; max-width: 100%; align-items: flex-start; }
+  /* Text passes through that corner here, and every chapter already names its year and place. */
+  .altitude { display: none; }
+  .photo { width: min(150px, 20svh); }
+  .photo[data-wide] { width: min(250px, 32svh); }
+  .openingText::before, .card::before {
+    /* A long, eased start and end: a short one reads as a grey band across the sky. */
+    inset: -260px -100vw -150px calc(-1 * var(--gutter));
+    background: linear-gradient(180deg,
+      transparent 0,
+      color-mix(in srgb, var(--shade) 5%, transparent) 40px,
+      color-mix(in srgb, var(--shade) 17%, transparent) 90px,
+      color-mix(in srgb, var(--shade) 34%, transparent) 145px,
+      color-mix(in srgb, var(--shade) 50%, transparent) 200px,
+      color-mix(in srgb, var(--shade) 58%, transparent) 245px,
+      color-mix(in srgb, var(--shade) 60%, transparent) 280px,
+      color-mix(in srgb, var(--shade) 60%, transparent) calc(100% - 170px),
+      color-mix(in srgb, var(--shade) 53%, transparent) calc(100% - 135px),
+      color-mix(in srgb, var(--shade) 30%, transparent) calc(100% - 85px),
+      color-mix(in srgb, var(--shade) 9%, transparent) calc(100% - 35px),
+      transparent 100%);
+  }
+}
+@media (max-width: 700px) {
+  .stage::after { background: linear-gradient(0deg, color-mix(in srgb, var(--shade) 58%, transparent), transparent 14%); }
+  .chapters { padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+  .spineRail { display: none; }
+  .card h2 { font-size: clamp(29px, 8vw, 36px); }
+  .body { font-size: 16px; line-height: 1.48; }
+}
+/* Too short for the full scale of years (phones on their side), or no script to run it. */
+@media (max-height: 460px) { .spineRail { display: none; } }
+@media (scripting: none) { .spineRail, .altitude { display: none; } }

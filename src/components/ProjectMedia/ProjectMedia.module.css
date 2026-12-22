@@ -1,0 +1,8 @@
+.figure { display: flex; flex-direction: column; gap: 12px; }
+.frameBox { overflow: hidden; border-radius: var(--radius-media); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.phone .frameBox { width: 100%; max-width: 340px; }
+.compact.phone .frameBox { max-width: 210px; }
+.img { width: 100%; height: auto; }
+.placeholder { padding: 20px; color: var(--muted); }
+.phTag { color: var(--signal); }
+.caption { max-width: 68ch; color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }

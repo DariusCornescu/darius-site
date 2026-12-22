@@ -1,0 +1,80 @@
+/* The project page, /work/[slug], and its "not found" page. Wide screens share two inner lines,
+   one a third of the way in and one at seven twelfths, so facts, results and notes line up. */
+.projectHeader, .results { --col-gap: clamp(20px, 2.2vw, 32px); }
+.projectHeader { display: grid; gap: clamp(24px, 2.6vw, 40px) clamp(32px, 6vw, 96px); padding-block: clamp(16px, 2vw, 32px) clamp(36px, 4vw, 64px); }
+.backLink { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--fg-soft); font-size: var(--text-sm); }
+.backLink:hover { color: var(--signal); text-decoration: underline; text-underline-offset: 5px; }
+.headerMain { min-width: 0; }
+.projectName { overflow-wrap: break-word; }
+.projectPitch { max-width: 60ch; margin-top: 22px; color: var(--fg-soft); font-size: var(--text-lead); line-height: 1.55; text-wrap: pretty; }
+.projectLinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.projectFacts { display: grid; gap: 16px 24px; margin: 0; }
+.projectFacts div { padding-top: 12px; border-top: 1px solid var(--line); }
+.projectFacts dt, .stackTitle, .neighbours span { color: var(--muted); font: 400 var(--text-meta)/1.5 var(--font-mono); letter-spacing: .045em; }
+.projectFacts dd { margin: 2px 0 0; line-height: 1.45; }
+
+.galleryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 2.8vw, 40px) 22px; }
+.phoneGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 18px; }
+.shot { position: relative; }
+.shotWide { grid-column: 1 / -1; }
+.shotLink { position: absolute; inset: 0; border-radius: var(--radius-media); cursor: zoom-in; }
+/* Above the link, so the caption can still be selected. */
+.shot figcaption { position: relative; z-index: 1; }
+@media (min-width: 741px) {
+  /* Two screens side by side share one height, whatever the window they were taken in. */
+  .galleryGrid .shot:not(.shotWide) img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; }
+}
+
+.results { display: grid; gap: 40px clamp(32px, 6vw, 96px); margin-top: var(--section); padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--line); }
+.stackTitle { margin-top: 28px; }
+.stack { display: flex; flex-wrap: wrap; gap: 2px 0; max-width: 40ch; margin: 6px 0 0; padding: 0; list-style: none; color: var(--fg-soft); }
+.stack li:not(:last-child)::after { content: ','; padding-right: .35em; }
+.metrics { margin: 0; }
+.metrics div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; gap: 4px clamp(20px, 3vw, 48px); padding-block: 22px; border-top: 1px solid var(--line); }
+.metrics div:first-child { padding-top: 0; border-top: 0; }
+.metrics div:last-child { padding-bottom: 0; }
+.metrics dt { grid-column: 2; font-weight: 550; }
+.metrics dd { margin: 0; }
+.metricValue { grid-column: 1; grid-row: 1 / span 2; font-size: var(--text-h3); font-weight: 520; line-height: 1.2; letter-spacing: -.03em; }
+.metricNote { grid-column: 2; max-width: 56ch; color: var(--fg-soft); text-wrap: pretty; }
+
+.neighbours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: var(--section); padding-top: clamp(24px, 2.4vw, 36px); border-top: 1px solid var(--line); }
+.neighbours a { display: grid; align-content: start; justify-items: start; gap: 4px; }
+.neighbours a:last-child { justify-items: end; text-align: right; }
+.neighbours strong { font-size: var(--text-h3); font-weight: 520; line-height: 1.2; letter-spacing: -.03em; }
+.neighbours em { color: var(--fg-soft); font-size: var(--text-sm); font-style: normal; }
+.neighbours a:hover strong { color: var(--signal); }
+
+.missing { padding-block: clamp(40px, 6vw, 96px) var(--section); }
+.missing > p:not(:first-child) { margin-top: 20px; color: var(--fg-soft); font-size: var(--text-lead); }
+.missing ul { max-width: 760px; margin: 28px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.missing li a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding-block: 14px; border-top: 1px solid var(--line); }
+.missing li a:hover { color: var(--signal); }
+.missing li span { color: var(--muted); font-size: var(--text-sm); }
+
+@media (min-width: 930px) {
+  .projectHeader, .results { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .projectHeader { align-items: end; }
+  .backLink { grid-column: 1 / -1; }
+  .headerMain { grid-column: 1 / span 7; }
+  .projectFacts { grid-column: 8 / -1; }
+  .results > :first-child { grid-column: 1 / span 4; }
+  .metrics { grid-column: 5 / -1; }
+  .metrics div { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .metricValue { grid-column: 1 / span 3; }
+  .metrics dt, .metricNote { grid-column: 4 / -1; }
+}
+@media (min-width: 560px) and (max-width: 929px) {
+  .projectFacts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .galleryGrid { grid-template-columns: minmax(0, 1fr); }
+  .phoneGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .metrics div, .neighbours { grid-template-columns: minmax(0, 1fr); }
+  .metrics dt, .metricValue, .metricNote { grid-area: auto; }
+  .metricValue { order: -1; }
+  .neighbours a:last-child { justify-items: start; padding-top: 18px; border-top: 1px solid var(--line); text-align: left; }
+}

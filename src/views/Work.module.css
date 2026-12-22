@@ -1,0 +1,166 @@
+.meta { color: var(--muted); }
+
+/* The painting is wider than the page column, its copy starts on the column's left line. */
+.hero {
+  --inset: clamp(10px, 1.2vw, 16px);
+  --column: calc((100vw - var(--max-w)) / 2);
+  /* What the bar leaves of the first screen. */
+  --room: calc(100svh - var(--nav-h) - 24px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(100% - 2 * var(--inset), var(--max-w));
+  min-height: clamp(min(420px, var(--room)), 100svh - var(--nav-h) - 210px, 620px);
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 56px) calc(max(0px, var(--column)) + var(--gutter) - max(var(--inset), var(--column)));
+  border-radius: var(--radius-frame);
+  background-color: var(--bg-elevated);
+}
+.heroImage { object-fit: cover; object-position: 50% 42%; z-index: -2; }
+.heroText { max-width: min(680px, 62%); }
+/* Darkens the painting towards the copy in the bottom left. The far corner stays lighter than
+   the page, so the frame keeps its lower edge. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--bg) 58%, transparent) 0, color-mix(in srgb, var(--bg) 30%, transparent) 46%, transparent 78%),
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 62%, transparent) 0, transparent 62%);
+  pointer-events: none;
+}
+.headline { margin-bottom: 20px; }
+.headline span { background: linear-gradient(var(--signal), var(--signal)) 0 100% / 100% .06em no-repeat; }
+.sub { max-width: 34em; color: var(--fg-soft); font-size: var(--text-lead); line-height: 1.5; }
+
+.section { padding-block-start: var(--section); }
+.section:focus { outline: none; }
+.titleRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 14px 32px; }
+.titleRow p { max-width: 56ch; color: var(--muted); font-size: var(--text-base); line-height: 1.5; }
+
+.cases, .products, .lab, .rows { margin: clamp(20px, 2vw, 32px) 0 0; }
+
+.case, .product {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow .3s;
+}
+.case h3 { font-size: var(--text-h2); line-height: 1.06; letter-spacing: -.045em; }
+.case h3 span, .product h3 span {
+  margin: 0 -.1em; padding: 0 .1em;
+  background: linear-gradient(var(--signal), var(--signal)) 0 0 / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .5s var(--ease), color .3s;
+}
+/* The whole card opens the project, so it answers the pointer and the keyboard as one piece. */
+.case:has(.links a:first-child:focus-visible), .product:has(.links a:first-child:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--signal); }
+@media (hover: hover) {
+  .case:hover, .product:hover { box-shadow: inset 0 0 0 1.5px var(--signal); }
+  .case:hover h3 span, .product:hover h3 span { background-size: 100% 100%; color: var(--on-signal); }
+}
+
+.intro { display: flex; flex-direction: column; gap: 12px; }
+.intro > p:last-child { max-width: 60ch; color: var(--fg-soft); font-size: var(--text-base); line-height: 1.55; }
+.intro > p.role:last-child { max-width: 26em; color: var(--fg); font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; text-wrap: pretty; }
+
+.parts { margin: 0; }
+.parts div { display: grid; grid-template-columns: clamp(104px, 9vw, 130px) minmax(0, 1fr); gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); font-size: var(--text-base); line-height: 1.4; }
+.parts dt { font-weight: 500; }
+.parts dd { margin: 0; color: var(--fg-soft); }
+
+.cases { display: flex; flex-direction: column; gap: 20px; }
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  padding: clamp(16px, 1.7vw, 24px);
+}
+.caseText { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; padding: 6px 0 0 6px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+/* The number is read first, the label stays first in the markup as a list of terms needs. */
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.stats dt { color: var(--muted); font-size: var(--text-sm); line-height: 1.3; }
+.stats dd { margin: 0; font-size: var(--text-h3); font-weight: 520; line-height: 1.2; letter-spacing: -.03em; }
+
+.screen { position: relative; align-self: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-media); background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.screen img { object-fit: cover; object-position: 0 0; }
+.phones { align-self: center; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); min-width: 0; }
+.phone { position: relative; aspect-ratio: 1050 / 2332; overflow: hidden; border-radius: var(--radius-media); background: var(--bg); box-shadow: 0 0 0 1px var(--line-strong); }
+.phone img { object-fit: cover; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--fg-soft); font-size: var(--text-sm); font-weight: 500; }
+.links a:first-child { color: var(--signal); }
+.links a:first-child::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+/* Above the click area of the card. */
+.links a:not(:first-child) { position: relative; z-index: 2; }
+.links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.links a:not(:first-child):hover { color: var(--fg); }
+
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 0; list-style: none; }
+/* Rows shared by the cards beside each other, so their numbers and links line up. */
+.product { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 18px; padding: clamp(12px, 1.2vw, 16px); }
+.product > :not(.thumb) { margin-inline: 6px; }
+.thumb { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-media); background: var(--bg); }
+.thumb > img { object-fit: cover; object-position: 50% 0; }
+.crops { display: grid; gap: 3px; }
+.crops > div { position: relative; overflow: hidden; }
+/* Clinical pink is far brighter than the rest of the page. The project page shows the originals. */
+.crops img { position: absolute; max-width: none; height: auto; filter: brightness(.88) saturate(.82); }
+
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: baseline; gap: 8px 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.rows p { max-width: 70ch; margin-top: 8px; color: var(--muted); font-size: var(--text-base); line-height: 1.55; }
+.rows em { color: var(--signal); font: 400 var(--text-meta)/1.5 var(--font-mono); white-space: nowrap; }
+
+/* The product cards stack: each one stays at the top and the next slides over it, leaving a strip
+   of the card below in view. A card reached with the keyboard comes to the front. */
+@media (min-width: 981px) and (min-height: 620px) {
+  .case { position: sticky; top: calc(16px + var(--i, 0) * 18px); }
+  .case:has(:focus-visible) { z-index: 1; }
+}
+@media (min-width: 760px) and (max-width: 1080px) {
+  .case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .case h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -.03em; }
+  .screen { aspect-ratio: 4 / 3; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone:nth-child(n + 3) { display: none; }
+}
+/* As tall as a browser screen, so the phone card is no taller than the ones it stacks with. */
+@media (min-width: 760px) {
+  .phones { width: 82%; justify-self: center; }
+}
+@media (max-width: 759px) {
+  .case { grid-template-columns: minmax(0, 1fr); }
+  .caseText { padding-right: 6px; }
+}
+@media (max-width: 980px) {
+  /* The portrait crop favours the clouds on the right of the painting. A low window (a phone on
+     its side, a zoomed page) limits the height, or the headline would start below the fold. */
+  .hero { min-height: min(clamp(490px, 118vw, 600px), var(--room)); }
+  .heroImage { object-position: 62% 50%; }
+  /* Here the copy runs up into the lit clouds, so the shade climbs higher. */
+  .hero::after {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 72%, transparent) 0, color-mix(in srgb, var(--bg) 62%, transparent) 52%, color-mix(in srgb, var(--bg) 18%, transparent) 82%, transparent 100%);
+  }
+  .heroText { max-width: 560px; }
+  .rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .rows li > div { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 720px) {
+  .titleRow, .products { grid-template-columns: minmax(0, 1fr); }
+}
+/* Three phones side by side would be too small to make out here. */
+@media (max-width: 640px) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone:nth-child(n + 3) { display: none; }
+}
+@media (pointer: coarse) {
+  .links a { min-height: 44px; }
+}

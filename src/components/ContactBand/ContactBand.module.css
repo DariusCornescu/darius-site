@@ -1,0 +1,9 @@
+.contact { background: var(--signal); color: var(--on-signal); padding-block: clamp(40px, 4.4vw, 72px); margin-top: var(--section); }
+.inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px clamp(32px, 6vw, 96px); flex-wrap: wrap; }
+.contact p { max-width: 46ch; margin-top: 12px; font-size: var(--text-lead); line-height: 1.5; text-wrap: balance; }
+.actions { display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; }
+.contact a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-h3); font-weight: 520; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.contact a:hover { text-decoration-thickness: 2px; }
+.contact button { border-color: currentColor; color: inherit; }
+.contact button:hover { color: var(--fg); background-color: var(--bg); }
+.contact :is(button, a):focus-visible { outline-color: var(--bg); }

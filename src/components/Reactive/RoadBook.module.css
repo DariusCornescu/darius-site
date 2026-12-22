@@ -1,0 +1,87 @@
+/* The plate takes 5 of 12 columns, the text 7; the contents list lines up with the text page. */
+.book { --plate: 5fr; --text: 7fr; --pad: clamp(28px, 3.4vw, 56px); padding-block-start: clamp(36px, 4vw, 64px); }
+.top { display: grid; grid-template-columns: minmax(0, var(--plate)) minmax(0, var(--text)); align-items: end; }
+.intro { padding-right: 24px; }
+.intro p { max-width: 34ch; margin-top: 20px; color: var(--fg-soft); font-size: var(--text-lead); line-height: 1.5; text-wrap: pretty; }
+
+.contents { margin: 0; padding: 0 0 0 var(--pad); list-style: none; }
+.contents li { border-top: 1px solid var(--line); }
+.contents button { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; width: 100%; min-height: 52px; padding-block: 13px; text-align: left; font-size: var(--text-lead); line-height: 1.35; color: var(--fg-soft); transition: color .2s; }
+.contents button:hover, .contents [aria-current] { color: var(--fg); }
+.contents [aria-current] .num { color: var(--signal); }
+.num, .when, .plate > span { font: 400 var(--text-meta)/1.5 var(--font-mono); letter-spacing: .045em; }
+.num, .when { color: var(--muted); }
+.when { white-space: nowrap; }
+
+.spread {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, var(--plate)) minmax(0, var(--text));
+  margin-top: clamp(28px, 3vw, 48px);
+  perspective: 2000px;
+  /* Below, room for the page buttons. */
+  scroll-margin-block: 18px 72px;
+  /* Sideways swipes turn the page; scrolling and zooming stay with the browser. */
+  touch-action: pan-y pinch-zoom;
+}
+.anchor { position: absolute; top: 0; }
+.plate, .page { display: flex; flex-direction: column; padding: var(--pad); }
+.plate { justify-content: space-between; gap: 16px; background: var(--surface); color: var(--fg-soft); }
+/* No height of its own: the drawing grows into what the text page leaves. */
+.plate svg { color: var(--signal); flex: 1 1 auto; height: 0; max-height: 480px; margin: auto calc(var(--pad) * -.6); }
+
+.page { grid-area: 1 / 2; color: var(--bg); background: color-mix(in srgb, var(--fg) 93%, var(--bg)); }
+.plate { border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.page { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+.closed { visibility: hidden; }
+.page > p { max-width: 62ch; margin-block: 18px 32px; font-size: var(--text-lead); line-height: 1.5; }
+.page ul { margin: auto 0 0; padding: 0; list-style: none; }
+.page li { display: flex; gap: 8px 16px; padding-block: 12px; border-top: 1px solid color-mix(in srgb, var(--bg) 24%, transparent); font-size: var(--text-base); line-height: 1.45; }
+.page li:has(b):last-child { padding-bottom: 0; }
+/* A page without stages has fewer steps: they share the height left, in larger type. */
+.page ul:not(:has(b)) { flex: 1; display: flex; flex-direction: column; }
+.page ul:not(:has(b)) li { flex: 1; align-items: center; padding-block: 14px; font-size: var(--text-lead); }
+.page li b { flex: none; width: 74px; padding-top: .3em; font: 400 var(--text-meta)/1.5 var(--font-mono); letter-spacing: .045em; }
+.page li > span { max-width: 62ch; }
+.page a { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; margin-bottom: -12px; font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.page a:hover { text-decoration-thickness: 2px; }
+.page a:focus-visible { outline-color: var(--bg); }
+
+.controls { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; }
+.controls button { min-height: 44px; font-size: var(--text-base); font-weight: 520; }
+.controls button:hover { color: var(--signal); }
+.controls [aria-disabled='true'] { color: var(--muted); opacity: .55; cursor: default; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.sheet {
+  position: absolute; inset: 0 0 0 calc(500% / 12);
+  transform-origin: left center; transform-style: preserve-3d;
+  animation: flip .74s cubic-bezier(.54, .06, .22, 1) both;
+}
+.sheet > * { position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; }
+/* The back of the sheet is a plate, and plates are narrower than pages. */
+.sheet .plate { width: calc(500% / 7); transform: rotateY(180deg); }
+.backwards { animation-direction: reverse; }
+@keyframes flip { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+
+@media (max-width: 960px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .intro { padding-right: 0; }
+  .contents { padding-left: 0; }
+  .contents button { gap: 8px; }
+  .spread { grid-template-columns: minmax(0, 1fr); }
+  /* A band: both labels on the left, the drawing on the right, so neither covers the other. */
+  .plate { --band: clamp(150px, 24vw, 220px); height: var(--band); padding: 20px calc(var(--band) + 8px) 20px var(--pad); }
+  .plate svg { position: absolute; top: 0; right: clamp(0px, 2vw, 24px); width: var(--band); height: var(--band); max-height: none; margin: 0; }
+  .plate { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .page { grid-area: 2 / 1; border-radius: 0 0 var(--radius-card) var(--radius-card); }
+  /* Stacked, a page only takes the height it needs. */
+  .closed { display: none; }
+  .sheet { inset: 0; animation-name: mobileFlip; }
+  .sheet > .page { top: clamp(150px, 24vw, 220px); }
+  .sheet .plate { display: none; }
+  @keyframes mobileFlip { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+}
+@media (max-width: 480px) {
+  .page li:has(b) { flex-direction: column; }
+  .page li b { padding-top: 0; }
+}

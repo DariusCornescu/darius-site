@@ -1,0 +1,69 @@
+.progressTrack { position: fixed; inset: 0 0 auto; height: 2px; pointer-events: none; z-index: 20; }
+.progressFill { height: 100%; background: var(--signal); transform-origin: left center; }
+.rift { position: fixed; inset: 0; overflow: hidden; z-index: 30; pointer-events: none; }
+.rift i {
+  position: absolute; inset: 0 43% 0 0;
+  background: var(--signal);
+  transform: translateX(-105%);
+  clip-path: polygon(0 0,100% 0,76% 100%,0 100%);
+}
+.rift i:nth-child(even) {
+  inset: 0 0 0 43%; transform: translateX(105%); clip-path: polygon(24% 0,100% 0,100% 100%,0 100%);
+}
+.rift i:nth-child(n+3) { background: var(--bg-elevated); }
+.floral { position: relative; white-space: pre; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bloom { position: relative; color: transparent; }
+.bloom svg { position: absolute; color: var(--signal); width: .75em; height: .75em; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.skip {
+  position: absolute; z-index: 40; top: 12px; left: var(--gutter); display: flex; align-items: center;
+  min-height: 44px; padding-inline: 18px; border-radius: var(--radius-control); background: var(--signal); color: var(--on-signal); font-weight: 520;
+}
+.skip:not(:focus) { width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.skip:focus-visible { outline-color: var(--fg); }
+
+/* The dialog itself is the dimmed area, so a click beside the panel closes it. */
+.palette {
+  width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0;
+  padding: min(12dvh, 120px) 18px 18px; overflow: hidden; color: var(--fg); background: rgb(9 15 18 / .85);
+}
+.palette[open] { display: flex; align-items: flex-start; justify-content: center; animation: appear .2s var(--ease); }
+.palette::backdrop { background: none; }
+:global(html):has(.palette[open]) { overflow: hidden; }
+/* Only where there was a scrollbar: a page without one would get narrower behind the dialog. */
+:global(html[data-scrollbar]):has(.palette[open]) { scrollbar-gutter: stable; }
+@keyframes appear { from { opacity: 0; } }
+.modal {
+  display: flex; flex-direction: column; width: min(640px, 100%); max-height: min(650px, 100%);
+  background: var(--bg-elevated); border: 1px solid var(--line-strong); border-radius: var(--radius-media); overflow: hidden;
+}
+.searchRow, .cmdItem, .agentBar { display: flex; gap: 14px; align-items: center; justify-content: space-between; }
+.searchRow { flex: none; padding: 6px 6px 6px 18px; border-bottom: 1px solid var(--line); }
+.searchRow:focus-within { border-bottom-color: var(--signal); }
+.searchRow svg { flex: none; }
+/* The line under the row carries the focus: the caret never leaves this field while typing. */
+.searchRow .searchInput { flex: 1; min-width: 0; min-height: 44px; background: none; border: 0; outline: none; }
+.searchInput::placeholder { color: var(--muted); opacity: 1; }
+.paletteClose { flex: none; min-height: 44px; padding-inline: 12px; font-size: var(--text-sm); color: var(--fg-soft); }
+.paletteClose:hover { color: var(--signal); }
+.paletteClose:focus-visible { outline-offset: -4px; }
+.cmdList { overflow-y: auto; overscroll-behavior: contain; }
+.cmdItem { min-height: 44px; padding: 8px 18px; line-height: 1.35; cursor: pointer; overflow-wrap: anywhere; }
+.cmdItem[aria-selected='true'] { background: var(--surface-2); color: var(--signal); }
+.cmdGroup { flex: none; font: var(--text-meta) var(--font-mono); color: var(--muted); }
+.cmdEmpty { padding: 18px; color: var(--muted); }
+
+.agentWrap { padding-block: clamp(32px, 4vw, 64px) var(--section); }
+.agentBar { flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+.agentBar h1 { font-size: var(--text-h2); }
+.agentBar h1:focus { outline: none; }
+.agentActions { display: flex; gap: 10px; flex-wrap: wrap; }
+.agentText { max-width: 74ch; margin-top: 32px; line-height: 1.6; color: var(--fg-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.agentText [data-line='-'] { padding-left: 1em; text-indent: -1em; }
+.agentText [data-line^='#'] { color: var(--fg); font-weight: 560; }
+.agentText [data-line='#'] { font-size: var(--text-h3); }
+.agentText [data-line='##'] { font-size: var(--text-h3); color: var(--signal); }
+.toast {
+  position: fixed; z-index: 90; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--fg); color: var(--bg); font-size: var(--text-sm); padding: 14px 20px; border-radius: var(--radius-control); width: max-content; max-width: 95vw;
+}

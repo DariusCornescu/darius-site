@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The mark sits on a 4-unit grid, so its edges stay sharp at 16 px. -->
+  <path fill="#131b20" d="M0 0h64v64H0z"/>
+  <path fill="#f3efe5" d="M8 4h27L25 16h-5v32h5l10 12H8z"/>
+  <path fill="#ff7146" d="M40 4l16 16v24L40 60l-9-12h5l8-8V24l-8-8h-5z"/>
+</svg>

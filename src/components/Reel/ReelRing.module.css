@@ -1,0 +1,173 @@
+.stage {
+  container-type: size;
+  position: relative;
+  /* clip, not hidden: focusing a card at the edge must not scroll the stage sideways. */
+  overflow: clip;
+  border-radius: var(--radius-frame);
+  isolation: isolate;
+  background-color: var(--bg-elevated);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.stage[data-dragging] { cursor: grabbing; }
+.stage:focus { outline: none; }
+.sky { z-index: -2; object-fit: cover; object-position: 50% 72%; pointer-events: none; }
+/* Settles the painting into the page and keeps the controls readable over the clouds. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 58%, transparent) 0, transparent 34%, transparent 70%, color-mix(in srgb, var(--bg) 30%, transparent) 100%);
+  pointer-events: none;
+}
+
+/* The visitor stands inside the ring: cards sit on the far wall and curve towards the edges.
+   --unit is one unit of the drawing (a board 500 units high); the same formula is in ReelRing.tsx. */
+.lens {
+  --unit: clamp(.6px, min(100cqh / 500, 100cqw / 350), 2.2px);
+  /* One pixel of a card, which is laid out on a 270 x 480 face. */
+  --c: calc(var(--unit) * var(--card-scale));
+  position: absolute;
+  inset: 0;
+  perspective: calc(1150 * var(--unit));
+  perspective-origin: 50% 48%;
+  animation: enter .9s var(--ease) both;
+}
+/* Turned on every frame: a custom property set here would restyle all the cards each time. */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.card {
+  position: absolute;
+  left: calc(-135 * var(--c));
+  top: calc(-240 * var(--c));
+  width: calc(270 * var(--c));
+  height: calc(480 * var(--c));
+  color: var(--fg);
+  /* Negative, so the cards run left to right in the order they are read and tabbed. */
+  transform: rotateY(calc(var(--i) * var(--step) * -1)) translateZ(calc(-560 * var(--unit)));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.stage[data-dragging] .card { pointer-events: none; }
+.card:focus-visible { outline: none; }
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(20 * var(--c));
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: opacity .4s;
+}
+.face img, .face video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.face video { opacity: 0; transition: opacity .3s; }
+.scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--bg) 92%, transparent) 6%, transparent 60%),
+    linear-gradient(color-mix(in srgb, var(--bg) 72%, transparent), transparent 24%);
+}
+.art { position: absolute; left: calc(18 * var(--c)); right: calc(18 * var(--c)); top: calc(66 * var(--c)); height: calc(230 * var(--c)); }
+.art svg { display: block; width: 100%; height: 100%; }
+/* The far card is drawn at about 63% of its size, so small type here is set larger to stay readable. */
+.kicker {
+  position: absolute; top: calc(18 * var(--c)); left: calc(18 * var(--c));
+  font: 400 calc(21 * var(--c))/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-soft);
+}
+.title {
+  position: absolute; left: calc(18 * var(--c)); right: calc(18 * var(--c)); bottom: calc(68 * var(--c));
+  font-size: calc(40 * var(--c)); font-weight: 560; line-height: .98; letter-spacing: -.04em;
+  transition: transform .5s var(--ease);
+}
+.pill {
+  position: absolute; left: calc(14 * var(--c)); bottom: calc(14 * var(--c));
+  display: flex; align-items: center; gap: calc(7 * var(--c));
+  max-width: calc(100% - 28 * var(--c));
+  padding: calc(9 * var(--c)) calc(10 * var(--c)); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  font: 400 calc(20 * var(--c))/1 var(--font-mono); letter-spacing: -.035em;
+  transition: opacity .3s;
+}
+.pill > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: .1em; margin-block: -.1em; }
+.pill::before { content: ''; flex: none; width: calc(7 * var(--c)); height: calc(7 * var(--c)); border-radius: 50%; background: var(--signal); }
+.label {
+  position: absolute; z-index: 3; left: calc(12 * var(--c)); right: calc(12 * var(--c)); bottom: calc(12 * var(--c));
+  display: flex; align-items: center; gap: calc(10 * var(--c));
+  padding: calc(12 * var(--c)) calc(14 * var(--c)); border-radius: calc(12 * var(--c));
+  background: var(--signal); color: var(--on-signal);
+  font-size: calc(21 * var(--c)); font-weight: 560; letter-spacing: -.03em; line-height: 1.12;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .5s var(--ease) 50ms;
+}
+.label span { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.label i { flex: none; font-style: normal; }
+.frame {
+  position: absolute; inset: calc(-9 * var(--c));
+  border: 3px solid var(--signal); border-radius: calc(28 * var(--c));
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .55s var(--ease);
+}
+.card:focus-visible .frame, .card:focus-visible .label { clip-path: inset(0); }
+.card:focus-visible .face video { opacity: 1; }
+.card:focus-visible .pill { opacity: 0; }
+/* Makes room for a label of three lines. */
+.card:focus-visible .title { transform: translateY(calc(-38 * var(--c))); }
+/* A tap leaves :hover behind on touch screens, so only a real pointer gets these. */
+@media (hover: hover) {
+  .card:hover .frame, .card:hover .label { clip-path: inset(0); }
+  .card:hover .face video { opacity: 1; }
+  .card:hover .pill { opacity: 0; }
+  .card:hover .title { transform: translateY(calc(-38 * var(--c))); }
+}
+
+/* A portrait stage shows one card and the edges of its neighbours, so the card can be larger. */
+@container (max-aspect-ratio: 11/10) and (min-height: 400px) {
+  .lens { --c: calc(var(--unit) * var(--card-scale) * 1.2); }
+}
+/* On a very short stage the small print would be unreadable: the drawing and the title carry the card. */
+@container (max-height: 360px) {
+  .kicker, .pill { display: none; }
+  .title { bottom: calc(24 * var(--c)); font-size: calc(44 * var(--c)); }
+  .label { padding: calc(9 * var(--c)); font-size: max(var(--text-sm), calc(26 * var(--c))); }
+  .label span { -webkit-line-clamp: 2; }
+}
+
+/* Hovering a phrase of the sentence below the ring fades the cards of the other groups. */
+.stage[data-focus='work'] .card:not([data-group='work']) .face,
+.stage[data-focus='next'] .card:not([data-group='next']) .face,
+.stage[data-focus='about'] .card:not([data-group='about']) .face { opacity: .18; }
+
+/* Centred, where the cards are at their shortest and leave the clouds free. */
+.controls {
+  position: absolute; left: 50%; bottom: clamp(10px, 1.6vw, 20px);
+  display: flex; align-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  transform: translateX(-50%);
+}
+.controls[hidden] { display: none; }
+.controls button {
+  min-width: 44px; height: 44px; border-radius: 999px;
+  font-size: var(--text-sm); color: var(--fg-soft);
+  transition: color .2s;
+}
+.controls button:hover { color: var(--signal); }
+.controls button:focus-visible { outline-offset: -3px; }
+.controls svg { display: block; width: 18px; height: 18px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Wide enough for both of its labels, so the arrows stay put when it changes. */
+.controls .toggle { width: 78px; }
+
+@keyframes enter { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) {
+  .controls .toggle { display: none; }
+}

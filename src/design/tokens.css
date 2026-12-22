@@ -1,34 +1,39 @@
-/* Design tokens: every colour, the page gutter and the motion settings.
-   Components use these variables and never hardcode a colour. */
-
-/* Palette: Moss Terminal. A forest at night read through a warm terminal:
-   moss ground, lichen signal, a little rust. Contrast on --bg: text 14.9:1,
-   muted 7.2:1, signal 10.2:1, rust 5.9:1. */
 :root {
   color-scheme: dark;
-
-  --bg: #0f140e;        /* page ground */
-  --surface: #172016;   /* alternate sections, cards on --bg */
-  --fg: #e4e8d6;        /* text */
-  --muted: #9aa58a;     /* secondary text, labels */
-  --line: #2b3627;      /* hairlines, lane lines */
-  --line-strong: #3d4c37;
-  --signal: #b5c96a;    /* lichen: the one accent, links, highlights */
-  --on-signal: #0f140e; /* text placed on --signal */
-  --rust: #d9773f;      /* second accent, used sparingly */
-
-  /* Each project sets its own --accent in its content file; this is the
-     fallback for anything that reads --accent outside a project. */
-  --accent: var(--signal);
-
-  --gutter: clamp(16px, 4.5vw, 64px);
-  --status-height: 34px; /* the fixed status bar at the bottom */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Motion is opt-in: transition durations are multiplied by this, and it
-     only becomes 1 when the visitor has not asked for reduced motion. */
-  --motion: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root { --motion: 1; }
+  --bg: #131b20;
+  --bg-elevated: #192329;
+  --surface: #1c272d;
+  --surface-2: #223037;
+  --surface-hover: #2a383e;
+  --fg: #f3efe5;
+  --fg-soft: #c1c6c5;
+  --muted: #9da9ad;
+  --line: #36434a;
+  --line-strong: #56636a;
+  --signal: #ff7146;
+  --signal-dim: #382922;
+  --on-signal: #141d22;
+  /* fonts.module.css puts the self-hosted DM Sans and Plex Mono in front of these. */
+  --font-display: Arial, sans-serif;
+  --font-sans: var(--font-display);
+  --font-mono: monospace;
+  --max-w: 1640px;
+  --gutter: clamp(24px, 6vw, 106px);
+  --nav-h: clamp(72px, 7vw, 100px);
+  /* Type scale: nothing a visitor has to read goes below --text-meta */
+  --text-meta: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lead: clamp(16px, 1.25vw, 19px);
+  --text-h3: clamp(20px, 1.7vw, 26px);
+  --text-h2: clamp(28px, 2.8vw, 42px);
+  --text-h1: clamp(38px, 4.6vw, 68px);
+  /* Vertical distance between two sections of a page */
+  --section: clamp(64px, 7vw, 112px);
+  /* Corners: controls, pictures, cards, and the large framed paintings */
+  --radius-control: 12px;
+  --radius-media: 16px;
+  --radius-card: 24px;
+  --radius-frame: 28px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }

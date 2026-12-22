@@ -1,0 +1,124 @@
+/* Stays above a page that slides its opening picture up behind the bar. */
+.bar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  min-height: var(--nav-h);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--fg);
+  flex: none;
+}
+.mark {
+  width: clamp(30px, 2.6vw, 38px);
+  height: clamp(30px, 2.6vw, 38px);
+  flex-shrink: 0;
+}
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.brandName {
+  font-size: var(--text-lead);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  transition: color .2s var(--ease);
+}
+.brandRole {
+  font: 400 var(--text-meta)/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brand:hover .brandName { color: var(--signal); }
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.slash { color: var(--line-strong); margin-inline: .34em; }
+.nav a {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  /* A 44px target at every type size */
+  --pad: calc((44px - 1em) / 2);
+  padding-block: var(--pad);
+  color: var(--muted);
+  transition: color .3s;
+}
+/* The word fills with the accent from the left on hover and drains to the right. */
+.nav a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--pad) - .08em) -.14em calc(var(--pad) - .14em);
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 100%;
+  transition: transform .5s var(--ease);
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(var(--pad) - .2em);
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform .4s var(--ease);
+}
+/* Over the open sky the greys are too faint; the underline alone marks the current page. */
+:where(.bar[data-sky]) :is(.nav a, .slash, .brandRole) { color: var(--fg); }
+:where(.bar[data-sky]) .slash { opacity: .6; }
+.nav a[aria-current]::after { transform: none; }
+.nav a[aria-current] { color: var(--fg); }
+.nav a:hover, .nav a:focus-visible { color: var(--on-signal); }
+.nav a:hover::before, .nav a:focus-visible::before { transform: none; transform-origin: 0; }
+
+.lang {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-align: right;
+  color: var(--fg);
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color .3s;
+}
+.lang:hover { text-decoration-color: var(--signal); }
+.langCode { display: none; }
+
+@media (max-width: 640px) {
+  .brandText { display: none; }
+  .bar { gap: 12px; }
+}
+@media (max-width: 480px) {
+  .bar { gap: 14px; }
+  .item:first-child .slash, .langName { display: none; }
+  .langCode { display: inline; }
+}
+@media (pointer: coarse) {
+  /* The short words are narrower than a fingertip; the space comes from around the slashes. */
+  .brand { min-width: 44px; }
+  .nav a { min-width: 44px; text-align: center; }
+  .slash { margin-inline: .1em; }
+}

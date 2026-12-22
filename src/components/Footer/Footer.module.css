@@ -1,0 +1,13 @@
+.footer { border-top: 1px solid var(--line); }
+.inner, .links { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.inner { padding-block: 28px; }
+.name { font-size: var(--text-base); font-weight: 520; letter-spacing: -.02em; }
+.meta { color: var(--muted); font-size: var(--text-sm); margin-top: 4px; }
+.meta a { padding-block: 3px; }
+.links { font-size: var(--text-sm); gap: 4px 0; justify-content: flex-start; margin-inline: -12px; }
+.links :is(a, button) { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 12px; }
+.footer a:hover, .footer button:hover { color: var(--signal); }
+@media (pointer: coarse) {
+  .links :is(a, button) { min-height: 44px; }
+  .meta a { display: inline-flex; align-items: center; min-height: 44px; }
+}

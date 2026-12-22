@@ -1,0 +1,6 @@
+/* The latin-ext files (ă, ș, ț) come first: they only cover their own characters, while the
+   latin family ends in a fallback that would otherwise catch every letter. */
+html.fonts {
+  --font-display: var(--dm-sans-ext), var(--dm-sans), Arial, sans-serif;
+  --font-mono: var(--plex-mono-ext), var(--plex-mono), monospace;
+}

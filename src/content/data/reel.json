@@ -1,0 +1,129 @@
+[
+  {
+    "project": "medos",
+    "title": "MedOS",
+    "art": "medos",
+    "group": "work"
+  },
+  {
+    "id": "sprint",
+    "group": "about",
+    "kicker": {
+      "en": "Track",
+      "ro": "Pistă"
+    },
+    "title": {
+      "en": "Sprint",
+      "ro": "Sprint"
+    },
+    "label": {
+      "en": "60 m indoor, U20 title",
+      "ro": "60 m sală, titlu U20"
+    },
+    "pill": {
+      "en": "6.91 s",
+      "ro": "6,91 s"
+    },
+    "href": "/about#track-log",
+    "image": "/cinema/frame-8.jpg"
+  },
+  {
+    "project": "asmm-mimesiss",
+    "title": "asmm.ro",
+    "art": "asmm",
+    "group": "work"
+  },
+  {
+    "id": "mountain",
+    "group": "about",
+    "kicker": {
+      "en": "Mountain",
+      "ro": "Munte"
+    },
+    "title": {
+      "en": "Ridge",
+      "ro": "Creastă"
+    },
+    "label": {
+      "en": "On the mountain",
+      "ro": "Pe munte"
+    },
+    "pill": {
+      "en": "The Journey",
+      "ro": "Drumul"
+    },
+    "href": "/about#journey",
+    "image": "/cinema/frame-18.jpg"
+  },
+  {
+    "project": "listmanager",
+    "title": "ListManager",
+    "art": "listmanager",
+    "group": "work"
+  },
+  {
+    "slot": "slot-1"
+  },
+  {
+    "project": "dermalens",
+    "title": "DermaLens",
+    "art": "dermalens",
+    "group": "next"
+  },
+  {
+    "id": "kitchen",
+    "group": "about",
+    "kicker": {
+      "en": "Kitchen",
+      "ro": "Bucătărie"
+    },
+    "title": {
+      "en": "Cooking",
+      "ro": "Gătit"
+    },
+    "label": {
+      "en": "Cooking from scratch",
+      "ro": "Gătitul de la zero"
+    },
+    "pill": {
+      "en": "Off the keyboard",
+      "ro": "Dincolo de cod"
+    },
+    "href": "/about#beyond-code",
+    "image": "/cinema/frame-29.jpg"
+  },
+  {
+    "project": "intent-qualification",
+    "title": "Intent Pipeline",
+    "art": "intent",
+    "group": "work"
+  },
+  {
+    "slot": "slot-2"
+  },
+  {
+    "id": "dessert",
+    "group": "about",
+    "kicker": {
+      "en": "Kitchen",
+      "ro": "Bucătărie"
+    },
+    "title": {
+      "en": "Dessert",
+      "ro": "Desert"
+    },
+    "label": {
+      "en": "Cheesecake with a berry topping",
+      "ro": "Cheesecake cu sos de fructe de pădure"
+    },
+    "pill": {
+      "en": "Cheesecake",
+      "ro": "Cheesecake"
+    },
+    "href": "/about#beyond-code",
+    "image": "/cinema/frame-30.jpg"
+  },
+  {
+    "slot": "slot-3"
+  }
+]

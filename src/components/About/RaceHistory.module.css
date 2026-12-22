@@ -1,0 +1,300 @@
+/* Record races side by side on a track, then the results sheet of every season. */
+
+.wrap {
+  --tartan: color-mix(in srgb, var(--signal) 30%, var(--bg));
+  --paint: color-mix(in srgb, var(--fg) 70%, transparent);
+  --who: 210px;
+  display: grid;
+  gap: clamp(48px, 5vw, 76px);
+}
+
+.intro {
+  max-width: 66ch;
+  margin: -4px 0 24px;
+  color: var(--fg-soft);
+}
+
+.lanes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: var(--who) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.who strong {
+  width: 72px;
+  font-size: 24px;
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.who span {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.who small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lane[data-first] strong {
+  color: var(--signal);
+}
+
+/* One lane: rubber, a painted line on each side, the finish line on the right. */
+.surface {
+  position: relative;
+  height: 54px;
+  overflow: hidden;
+  border-top: 2px solid var(--paint);
+  border-right: 6px solid var(--fg);
+  background: var(--tartan);
+}
+
+.lane:last-child .surface {
+  border-bottom: 2px solid var(--paint);
+}
+
+/* Lane number, painted on the rubber */
+.number {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  font-size: 30px;
+  font-weight: 640;
+  line-height: 1;
+  color: var(--paint);
+  opacity: 0.55;
+  transform: translateY(-50%);
+}
+
+/* As wide as the lane and moved back by the gap, so its right edge is the chest of the runner. */
+.runner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding-right: 16px;
+  border-right: 4px solid var(--fg);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 34%, transparent)) right / 210px 100% no-repeat;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(var(--gap));
+}
+
+.lane[data-first] .runner {
+  border-right: 0;
+  padding-right: 20px;
+  background: linear-gradient(90deg, transparent, var(--signal)) right / 62% 100% no-repeat;
+  color: var(--bg);
+  font-weight: 540;
+}
+
+/* Far from the line: the distance is written in the empty stretch ahead. */
+.runner[data-ahead] span {
+  position: absolute;
+  left: calc(100% + 18px);
+}
+
+.lanes[data-run] .runner {
+  animation: run-in 1.9s linear;
+}
+
+/* The distances are read out once everyone has stopped. */
+.lanes[data-run] .runner span {
+  animation: read-out 2.3s linear;
+}
+
+@keyframes read-out {
+  0%,
+  83% {
+    opacity: 0;
+  }
+}
+
+@keyframes run-in {
+  from {
+    transform: translateX(calc(var(--gap) - 100%));
+  }
+}
+
+.metres {
+  position: relative;
+  height: 32px;
+  margin-left: var(--who);
+  margin-right: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.metres span,
+.metres b {
+  position: absolute;
+  top: 10px;
+}
+
+.metres span {
+  transform: translateX(50%);
+}
+
+.metres span::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  height: 7px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.metres b {
+  right: -6px;
+  font-weight: 540;
+  color: var(--fg);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 6px;
+}
+
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.clock {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+}
+
+/* Results sheet, grouped by meet */
+.sheet {
+  margin: 0 0 18px;
+  padding: 0;
+  columns: 3 330px;
+  column-gap: clamp(28px, 3vw, 52px);
+  list-style: none;
+}
+
+.meet {
+  break-inside: avoid;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.meet h4 {
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.meet p {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.meet ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meet ul li {
+  display: grid;
+  grid-template-columns: 62px 88px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 10px;
+  padding-block: 5px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-soft);
+}
+
+.meet strong {
+  font-size: 16px;
+  font-weight: 540;
+  color: var(--fg);
+}
+
+.meet strong small {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.meet em {
+  font-size: 13px;
+  font-style: normal;
+  color: var(--signal);
+}
+
+@media (max-width: 760px) {
+  .lane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .who {
+    padding: 12px 0 8px;
+  }
+
+  .who span {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .surface,
+  .lane:last-child .surface {
+    height: 40px;
+    border-block: 2px solid var(--paint);
+  }
+
+  .runner {
+    padding-right: 10px;
+    background-size: 110px 100%;
+  }
+
+  .number {
+    left: 10px;
+    font-size: 22px;
+  }
+
+  .metres {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanes[data-run] .runner,
+  .lanes[data-run] .runner span {
+    animation: none;
+  }
+}

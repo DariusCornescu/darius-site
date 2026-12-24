@@ -147,22 +147,3 @@ export const capabilities: Capability[] = [
     proofLabel: { en: 'ASMM & ListManager', ro: 'ASMM & ListManager' },
   },
 ]
-
-export const skillGroups: { group: Localized<string>; items: string[] }[] = [
-  {
-    group: { en: 'AI & ML', ro: 'AI & ML' },
-    items: ['Python', 'PyTorch', 'TensorFlow', 'timm', 'LLM Workflows', 'RAG & BM25', 'Embeddings', 'Grad-CAM', 'OpenCV / scikit-image'],
-  },
-  {
-    group: { en: 'Backend & Data', ro: 'Backend & Date' },
-    items: ['Django', 'FastAPI', 'PostgreSQL', 'pgvector', 'Celery', 'MongoDB', 'Docker', 'SQLite'],
-  },
-  {
-    group: { en: 'Frontend & Product', ro: 'Frontend & Produs' },
-    items: ['TypeScript', 'Next.js', 'React', 'HTMX', 'Alpine.js', 'Tailwind CSS', 'Three.js', 'Stripe', 'Playwright'],
-  },
-  {
-    group: { en: 'Mobile & Foundations', ro: 'Mobile & Fundamente' },
-    items: ['Kotlin (Android)', 'Flutter', 'Offline-First Sync', 'SWI-Prolog (KRR)', 'CVRP / Optimization', 'Git / CI'],
-  },
-]

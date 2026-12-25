@@ -176,23 +176,6 @@ export const personalInterests: PersonalInterest[] = [
   },
 ]
 
-export const bio = {
-  lead: {
-    en: 'Before writing production software, I spent more than a decade measuring progress in hundredths of a second on the track.',
-    ro: 'Înainte să scriu software în producție, am petrecut peste un deceniu măsurând progresul în sutimi de secundă pe pista de atletism.',
-  },
-  paragraphs: {
-    en: [
-      'Sprinting taught me that speed is never an accident. It comes from the unglamorous details nobody sees: the start, posture under fatigue, and repeating small adjustments until they hold under pressure. Mountain climbing carries the same lesson: steady footholds, patience on steep pitches, and respect for elevation.',
-      'Today I apply the same habits to AI engineering and software: clean data before fancy models, explicit guardrails before shipping LLMs to real users, and measured numbers instead of guesses. I’m based in Bucharest, pursuing an MSc in Artificial Intelligence at the University of Bucharest while working as a Junior Agentic AI Engineer at KlusAI.',
-    ],
-    ro: [
-      'Sprintul m-a învățat că viteza nu e niciodată întâmplătoare. Vine din detaliile invizibile: startul, tehnica sub oboseală și ajustările mici repetate până rezistă sub presiune. Muntele are aceeași regulă: pași siguri, răbdare pe pante abrupte și respect pentru altitudine.',
-      'Astăzi aplic aceleași obiceiuri în ingineria AI și în software: date curate înainte de modele complicate, guardrails explicite înainte să pui un LLM în fața utilizatorilor și cifre măsurate în loc de presupuneri. Locuiesc în București, urmez masterul de Inteligență Artificială la Universitatea din București și lucrez ca Junior Agentic AI Engineer la KlusAI.',
-    ],
-  },
-}
-
 export const education: Degree[] = [
   {
     years: '2026 – 2028',

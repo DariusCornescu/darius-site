@@ -11,10 +11,7 @@
   inset: 0 0 0 43%; transform: translateX(105%); clip-path: polygon(24% 0,100% 0,100% 100%,0 100%);
 }
 .rift i:nth-child(n+3) { background: var(--bg-elevated); }
-.floral { position: relative; white-space: pre; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.bloom { position: relative; color: transparent; }
-.bloom svg { position: absolute; color: var(--signal); width: .75em; height: .75em; top: 50%; left: 50%; transform: translate(-50%,-50%); }
 .skip {
   position: absolute; z-index: 40; top: 12px; left: var(--gutter); display: flex; align-items: center;
   min-height: 44px; padding-inline: 18px; border-radius: var(--radius-control); background: var(--signal); color: var(--on-signal); font-weight: 520;
